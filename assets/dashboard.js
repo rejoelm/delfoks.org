@@ -245,12 +245,12 @@
       '<div><h3>Kode induk</h3><table class="gt">' + kd + '</table>' +
       '<h3>Istilah lain</h3><table class="gt">' +
       '<tr><td><b>M1, M2, …</b></td><td>Minggu ke-1, ke-2, dan seterusnya sejak studi dimulai' + (cfg.tanggalMulai ? ' (' + esc(new Date(cfg.tanggalMulai).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })) + ')' : '') + '.</td></tr>' +
-      '<tr><td><b>Lembar temuan</b></td><td>Satu dokumen hasil satu kegiatan (satu wawancara, satu obrolan Del Talks, satu FGD, atau satu voice note), berisi beberapa temuan.</td></tr>' +
+      '<tr><td><b>Lembar temuan</b></td><td>Satu dokumen hasil satu kegiatan (satu wawancara, satu obrolan Del Talks, satu FGD, satu voice note, atau satu isian mandiri dari halaman Isi Suara), berisi beberapa temuan.</td></tr>' +
       '<tr><td><b>Temuan</b></td><td>Satu baris tema + kutipan + makna yang dicatat pewawancara; satu lembar biasanya berisi 3–7 temuan.</td></tr>' +
       '<tr><td><b>Suara</b></td><td>Jumlah alumni yang didengar. Del Talks melibatkan dua alumni, jadi dihitung dua suara.</td></tr>' +
       '<tr><td><b>Del Talks</b></td><td>Obrolan 20–40 menit antara dua alumni dengan kartu pemandu, direkam atau dirangkum.</td></tr>' +
       '<tr><td><b>Keterlibatan</b></td><td><i>aktif</i> = ikut kegiatan alumni dalam 2 tahun terakhir; <i>pernah aktif</i> = pernah, lalu mundur; <i>pasif</i> = tidak pernah terlibat.</td></tr>' +
-      '<tr><td><b>Kode dokumen</b></td><td>Misal <code>T-2014-2016-R2-007</code>: jenis (W wawancara, T Del Talks, F FGD, V voice note), rentang angkatan, regional (R1 Sumut, R2 Sumsel-Jabodetabek, R3 Bandung, R4 Jateng-DIY, R5 Jatim-Indonesia Timur, R6 luar negeri), nomor urut. Tidak ada nama.</td></tr>' +
+      '<tr><td><b>Kode dokumen</b></td><td>Misal <code>T-2014-2016-R2-007</code>: jenis (W wawancara, T Del Talks, F FGD, V voice note, M isian mandiri), rentang angkatan, regional (R1 Sumut, R2 Sumsel-Jabodetabek, R3 Bandung, R4 Jateng-DIY, R5 Jatim-Indonesia Timur, R6 luar negeri), nomor urut. Tidak ada nama.</td></tr>' +
       '<tr><td><b>Target</b></td><td>Jumlah lembar yang ingin dicapai per jenis kegiatan, ditetapkan tim riset di awal studi.</td></tr>' +
       '</table></div></div>';
   }

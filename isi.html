@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isi Suara — Del Folks</title>
+<meta name="description" content="Tidak sempat ngobrol? Tulis sendiri pandanganmu tentang Del Folks. Tanpa nama, 10–15 menit, langsung masuk ke dashboard studi alumni.">
+<meta property="og:title" content="Isi Suara — Del Folks"><meta property="og:description" content="Tulis sendiri pandanganmu tentang Del Folks. Tanpa nama, langsung masuk ke dashboard studi alumni."><meta property="og:type" content="website"><meta property="og:image" content="https://delfolks.org/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#007cc2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="index.html" aria-label="Del Folks, beranda"><img src="assets/mark.svg" alt=""><span>Del Folks</span></a>
+  <nav class="nav" aria-label="Utama">
+    <a href="index.html">Beranda</a>
+    <a href="studi.html">Studi</a>
+    <a href="isi.html" aria-current="page">Isi Suara</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="meja.html">Meja Rapat</a>
+    <a href="index.html#adart">AD/ART</a>
+  </nav>
+</div></header>
+
+<main class="prose isi">
+  <h1>Isi Suara</h1>
+  <p class="lead">Tidak sempat ikut Del Talks atau wawancara? Tulis sendiri pandangan Anda di sini. Jawaban masuk sebagai satu lembar temuan, tanpa nama, dan langsung tampil di <a href="dashboard.html">dashboard</a> bersama suara alumni lain.</p>
+  <p class="muted isi-meta">Sekitar 10–15 menit. Jawab pertanyaan yang ingin Anda jawab saja; minimal satu.</p>
+
+  <div id="tutup" class="alert info" role="status" hidden></div>
+
+  <form id="isian" novalidate>
+    <fieldset class="blok">
+      <legend><span class="no">1</span>Tentang Anda</legend>
+      <p class="bantu">Hanya rentang tiga tahun angkatan dan regional yang disimpan. Tahun lulus persis tidak disimpan.</p>
+
+      <div class="kolom" id="k-tahunLulus">
+        <label for="tahunLulus">Tahun lulus</label>
+        <select id="tahunLulus" name="tahunLulus" aria-describedby="e-tahunLulus">
+          <option value="">Pilih tahun</option>
+        </select>
+        <p class="galat" id="e-tahunLulus" hidden></p>
+      </div>
+
+      <fieldset class="kolom" id="k-regional" aria-describedby="e-regional">
+        <legend>Regional tempat Anda tinggal sekarang</legend>
+        <div class="opsi" data-name="regional" data-opts="Sumut|Sumsel-Jabodetabek|Bandung|Jateng-DIY|Jatim-Indonesia Timur|Luar Negeri"></div>
+        <p class="galat" id="e-regional" hidden></p>
+      </fieldset>
+
+      <fieldset class="kolom">
+        <legend>Seberapa aktif Anda di kegiatan alumni?</legend>
+        <div class="opsi" data-name="keterlibatan" data-opts="aktif|pernah aktif|pasif"></div>
+      </fieldset>
+
+      <fieldset class="kolom">
+        <legend>Sikap Anda terhadap rencana Del Folks saat ini</legend>
+        <div class="opsi" data-name="sikap" data-opts="mendukung|kritis|tidak peduli|belum tahu"></div>
+      </fieldset>
+    </fieldset>
+
+    <fieldset class="blok" id="k-RQ1" aria-describedby="e-RQ1">
+      <legend><span class="no">2</span>Enam pertanyaan</legend>
+      <p class="bantu">Tulis seperti sedang membalas pesan teman. Jangan sebut nama orang lain; kutipan Anda bisa tampil di dashboard.</p>
+      <p class="galat" id="e-RQ1" hidden></p>
+
+      <div class="kolom">
+        <label for="RQ1"><span class="rq">RQ1</span>Apa makna Del Folks bagi Anda, dan apa yang Anda harapkan darinya?</label>
+        <textarea id="RQ1" name="RQ1" rows="3" maxlength="1500"></textarea>
+      </div>
+      <div class="kolom">
+        <label for="RQ2"><span class="rq">RQ2</span>Menurut Anda, apakah kebanyakan alumni sekarang bergerak sendiri-sendiri? Apa yang menghambat alumni untuk lebih kompak?</label>
+        <textarea id="RQ2" name="RQ2" rows="3" maxlength="1500"></textarea>
+      </div>
+      <div class="kolom">
+        <label for="RQ3"><span class="rq">RQ3</span>Program apa yang paling Anda butuhkan dari Del Folks, sekarang dan nanti?</label>
+        <textarea id="RQ3" name="RQ3" rows="3" maxlength="1500"></textarea>
+      </div>
+      <div class="kolom">
+        <label for="RQ4"><span class="rq">RQ4</span>Bagaimana harapan Anda soal struktur organisasi, iuran, pembagian regional, dan cara memilih ketua?</label>
+        <textarea id="RQ4" name="RQ4" rows="3" maxlength="1500"></textarea>
+      </div>
+      <div class="kolom">
+        <label for="RQ5"><span class="rq">RQ5</span>Tata kelola seperti apa yang membuat Anda percaya pada pengurus?</label>
+        <textarea id="RQ5" name="RQ5" rows="3" maxlength="1500"></textarea>
+      </div>
+      <div class="kolom">
+        <label for="RQ6"><span class="rq">RQ6</span>Peran apa yang bersedia Anda ambil, dan dengan syarat apa?</label>
+        <textarea id="RQ6" name="RQ6" rows="3" maxlength="1500"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset class="blok">
+      <legend><span class="no">3</span>Pilihan singkat</legend>
+      <p class="bantu">Boleh dilewati. Draft AD/ART bisa dibaca di <a id="link-adart" href="index.html#adart">halaman AD/ART</a>.</p>
+
+      <fieldset class="kolom">
+        <legend>Peran yang bersedia Anda ambil</legend>
+        <div class="opsi" data-name="kesediaan" data-opts="pengurus pusat|pengurus regional|perwakilan regional|donatur|relawan|anggota saja|belum tahu"></div>
+      </fieldset>
+      <fieldset class="kolom">
+        <legend>Penilaian Anda atas struktur di draft AD/ART</legend>
+        <div class="opsi" data-name="struktur" data-opts="sangat cocok|cocok dengan catatan|terlalu rumit|kurang cocok|tidak tahu"></div>
+      </fieldset>
+      <fieldset class="kolom">
+        <legend>Sikap Anda soal iuran anggota</legend>
+        <div class="opsi" data-name="iuran" data-opts="setuju wajib|setuju bersyarat|lebih baik sukarela|tolak|tidak tahu"></div>
+      </fieldset>
+      <fieldset class="kolom">
+        <legend>Perasaan Anda tentang Del Folks saat ini</legend>
+        <div class="opsi" data-name="perasaan" data-opts="antusias|kecewa|masa bodoh|campur|hati-hati"></div>
+      </fieldset>
+
+      <div class="kolom">
+        <label for="tigaHal">Tiga hal terpenting untuk Del Folks</label>
+        <p class="bantu" id="b-tigaHal">Pisahkan dengan titik koma.</p>
+        <textarea id="tigaHal" name="tigaHal" rows="2" maxlength="600" aria-describedby="b-tigaHal"></textarea>
+      </div>
+      <div class="kolom">
+        <label for="harusDiubah">Satu hal yang harus diubah</label>
+        <textarea id="harusDiubah" name="harusDiubah" rows="2" maxlength="600"></textarea>
+      </div>
+    </fieldset>
+
+    <fieldset class="blok">
+      <legend><span class="no">4</span>Boleh dihubungi lagi? <span class="opsional">opsional</span></legend>
+      <p class="bantu">Isi kalau Anda bersedia diajak ngobrol lebih lanjut. Nama dan kontak hanya disimpan data steward, tidak pernah tampil di situs, dan nama Anda otomatis disamarkan bila muncul di jawaban.</p>
+      <div class="dua">
+        <div class="kolom">
+          <label for="nama">Nama</label>
+          <input id="nama" name="nama" type="text" autocomplete="name" maxlength="120">
+        </div>
+        <div class="kolom">
+          <label for="kontak">WhatsApp atau email</label>
+          <input id="kontak" name="kontak" type="text" autocomplete="email" maxlength="160" placeholder="0812xxxxxxx atau nama@contoh.com">
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="kirim">
+      <div class="kolom" id="k-setuju">
+        <label class="centang"><input type="checkbox" id="setuju" name="setuju" aria-describedby="e-setuju"> <span>Saya alumni SMA Unggul Del. Saya setuju jawaban saya ditampilkan tanpa nama di delfolks.org dan dipakai tim studi untuk merancang AD/ART Del Folks.</span></label>
+        <p class="galat" id="e-setuju" hidden></p>
+      </div>
+      <div class="jebakan" aria-hidden="true"><label for="situs">Jangan diisi</label><input id="situs" name="situs" type="text" tabindex="-1" autocomplete="off"></div>
+      <div class="aksi">
+        <button class="btn" type="submit" id="tombol">Kirim jawaban</button>
+        <span class="muted" id="draf" aria-live="polite"></span>
+      </div>
+      <div id="hasil-galat" class="alert" role="alert" hidden></div>
+    </div>
+  </form>
+
+  <section id="terima" class="terima" hidden tabindex="-1" aria-labelledby="terima-h">
+    <h2 id="terima-h">Terima kasih, suara Anda sudah masuk</h2>
+    <p id="terima-p"></p>
+    <p class="aksi"><a class="btn" href="dashboard.html">Lihat dashboard</a> <a class="btn ghost" href="meja.html">Buka Meja Rapat</a></p>
+    <p class="muted">Ajak satu teman seangkatan mengisi juga; makin banyak regional yang bersuara, makin kuat dasar AD/ART nanti.</p>
+  </section>
+</main>
+
+<footer><div class="in">
+  <span>Del Folks · Alumni SMA Unggul Del</span>
+  <a href="studi.html">Tentang studi</a>
+  <a href="dashboard.html">Dashboard</a>
+</div></footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/isi.js"></script>
+</body>
+</html>

@@ -12,6 +12,8 @@
  *      - menyamarkan nama informan yang muncul di kutipan → "[nama]"
  *      - memindahkan dokumen ke folder 11 DIPROSES
  *   3. doGet() menyajikan dashboard web yang membaca tab Temuan & Dokumen.
+ *   4. doPost() (berkas Isian.gs) menerima isian mandiri dari delfolks.org/isi.html,
+ *      membuat lembar di 10 INBOX dari TEMPLATE, lalu langsung memprosesnya.
  */
 
 // ===================== KONFIGURASI =====================
@@ -44,7 +46,8 @@ var REGIONAL_CODE = {
 };
 
 var JENIS_PREFIX = {
-  'wawancara': 'W', 'del talks': 'T', 'fgd': 'F', 'voice note': 'V', 'anotasi ad-art': 'A', 'anotasi ad/art': 'A'
+  'wawancara': 'W', 'del talks': 'T', 'fgd': 'F', 'voice note': 'V', 'anotasi ad-art': 'A', 'anotasi ad/art': 'A',
+  'isian mandiri': 'M'
 };
 
 // ===================== MENU & TRIGGER =====================
@@ -91,6 +94,8 @@ function prosesInbox() {
       // Lewati berkas yang masih diedit dalam 3 menit terakhir (orang belum selesai mengisi)
       if (Date.now() - file.getLastUpdated().getTime() < 3 * 60 * 1000) continue;
       if (/template/i.test(file.getName())) continue;
+      // Isian mandiri yang menunggu tinjauan steward (MANDIRI_TINJAU = ya); hapus awalan TINJAU_ untuk menyetujui
+      if (/^TINJAU_/i.test(file.getName())) continue;
       try {
         var hasil = prosesSatuDokumen_(file, cfg);
         file.moveTo(processed);
@@ -318,10 +323,16 @@ function getPublicData_(cfg) {
     config: {
       tanggalMulai: cfg.TANGGAL_MULAI instanceof Date ? Utilities.formatDate(cfg.TANGGAL_MULAI, Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(cfg.TANGGAL_MULAI || ''),
       tanggalPublikasi: String(cfg.TANGGAL_PUBLIKASI || ''),
-      target: { 'Wawancara': Number(cfg.TARGET_WAWANCARA || 0), 'Del Talks': Number(cfg.TARGET_DELTALKS || 0), 'FGD': Number(cfg.TARGET_FGD || 0), 'Voice note': Number(cfg.TARGET_VOICENOTE || 0) }
+      target: targetPublik_(cfg)
     },
     dokumen: dok, temuan: tem
   };
+}
+
+function targetPublik_(cfg) {
+  var t = { 'Wawancara': Number(cfg.TARGET_WAWANCARA || 0), 'Del Talks': Number(cfg.TARGET_DELTALKS || 0), 'FGD': Number(cfg.TARGET_FGD || 0), 'Voice note': Number(cfg.TARGET_VOICENOTE || 0) };
+  if (Number(cfg.TARGET_MANDIRI || 0) > 0) t['Isian mandiri'] = Number(cfg.TARGET_MANDIRI);
+  return t;
 }
 
 function getDashboardData() {
