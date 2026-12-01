@@ -129,10 +129,10 @@
     // progres vs target
     var target = cfg.target || {}; var perJenis = count(d, 'jenis');
     Object.keys(target).forEach(function (k) { if (!(k in perJenis) && !STATE.jenis && Number(target[k]) > 0) perJenis[k] = 0; });
-    html += panel('span-5 enter', 'Progres menuju target', 'per jenis kegiatan', rowsTarget(perJenis, target), 'Garis tegak = target. Target diatur di tab Config.');
+    html += panel('span-5 enter', 'Progres menuju target', 'per jenis kegiatan', rowsTarget(perJenis, target));
     // weekly
-    var mulaiTxt = cfg.tanggalMulai ? new Date(cfg.tanggalMulai).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-    html += panel('span-7 enter', 'Lembar masuk per minggu', 'sejak minggu ke-1 studi', '<div class="scroll-x">' + weeklyCols(minggu) + '</div>' + '<div class="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Geser ke samping untuk melihat semua kolom</div>', 'M1 = minggu pertama studi' + (mulaiTxt ? ' (mulai ' + mulaiTxt + ')' : '') + ', M2 = minggu kedua, dan seterusnya. Kolom gelap = minggu berjalan.');
+    var mulaiTxt = minggu.mulai ? minggu.mulai.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    html += panel('span-7 enter', 'Lembar masuk per minggu', 'menurut tanggal unggah ke INBOX', '<div class="scroll-x">' + weeklyCols(minggu) + '</div>' + '<div class="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Geser ke samping untuk melihat semua kolom</div>', 'M1 = minggu ' + (cfg.tanggalMulai ? 'pertama studi' : 'lembar pertama diunggah') + (mulaiTxt ? ' (mulai ' + mulaiTxt + ')' : '') + ', M2 = minggu berikutnya, dan seterusnya. Kolom gelap = minggu berjalan.');
     // coverage weave (signature)
     html += panel('span-7 enter', 'Cakupan suara', 'regional × tingkat keterlibatan', '<div class="scroll-x">' + weave(d) + '</div>' + '<div class="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Geser ke samping untuk melihat semua kolom</div>', null, '<div class="legend"><span><i class="c"></i>sudah terwakili, makin gelap makin banyak</span><span><i class="g"></i>belum ada suara — prioritas ajakan berikutnya</span></div>');
     // per RQ
@@ -205,12 +205,24 @@
     }).join('') + '</div>';
   }
 
+  // Tanggal lembar masuk = tanggal diunggah ke 10 INBOX (dari Drive); data lama tanpa kolom itu memakai tanggal kegiatan
+  function tgl(s) {
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s));
+    var dt = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date(s);
+    return isNaN(dt) ? null : dt;
+  }
+  function senin(dt) { var x = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+  // M1 = minggu (Senin–Minggu) tanggalMulai bila diisi, kalau tidak minggu lembar pertama diunggah
   function weekly(d, mulai) {
-    if (!mulai) return [];
-    var m = new Date(mulai); if (isNaN(m)) return [];
-    var now = new Date(), maxW = Math.max(1, Math.floor((now - m) / 6048e5) + 1);
-    var o = {}; d.forEach(function (x) { var dt = new Date(x.tanggal); if (isNaN(dt)) return; var w = Math.max(1, Math.floor((dt - m) / 6048e5) + 1); if (w > maxW) maxW = w; o[w] = (o[w] || 0) + 1; });
-    var out = []; for (var w = 1; w <= maxW; w++) out.push({ w: w, n: o[w] || 0 }); return out;
+    var tg = d.map(function (x) { return tgl(x.diunggah) || tgl(x.tanggal); }).filter(Boolean);
+    var awal = tgl(mulai) || (tg.length ? new Date(Math.min.apply(null, tg)) : null);
+    if (!awal) return [];
+    var m = senin(awal), idx = function (dt) { return Math.floor(Math.round((senin(dt) - m) / 864e5) / 7) + 1; };
+    var maxW = Math.max(1, idx(new Date()));
+    var o = {}; tg.forEach(function (dt) { var w = Math.max(1, idx(dt)); if (w > maxW) maxW = w; o[w] = (o[w] || 0) + 1; });
+    var out = []; for (var w = 1; w <= maxW; w++) out.push({ w: w, n: o[w] || 0 });
+    out.mulai = m; return out;
   }
   function weeklyCols(weeks) {
     if (!weeks.length) return empty();

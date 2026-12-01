@@ -188,7 +188,8 @@ function prosesSatuDokumen_(file, cfg) {
     pilih_(ringkasan, 'kesediaan'),
     pilih_(ringkasan, 'penilaian struktur'),
     pilih_(ringkasan, 'sikap iuran'),
-    now
+    now,
+    file.getDateCreated() // kolom "Diunggah ke INBOX": dipakai grafik lembar masuk per minggu
   ]);
 
   // ---- Refleksi (internal) ----
@@ -312,7 +313,8 @@ function getPublicData_(cfg) {
       kode: d['Kode dokumen'], jenis: d['Jenis kegiatan'], tanggal: d['Tanggal'], angkatan: d['Angkatan'],
       regional: d['Regional'], keterlibatan: d['Keterlibatan'], sikap_awal: d['Sikap awal'],
       perasaan: d['Perasaan dominan'], harus_diubah: d['Satu hal yang harus diubah'],
-      kesediaan: d['Kesediaan berperan'], struktur: d['Penilaian struktur'], iuran: d['Sikap iuran']
+      kesediaan: d['Kesediaan berperan'], struktur: d['Penilaian struktur'], iuran: d['Sikap iuran'],
+      diunggah: d['Diunggah ke INBOX'] || d['Diproses pada'] || ''
     };
   });
   var tem = sheetToObjects_(ss.getSheetByName('Temuan')).map(function (t) {
