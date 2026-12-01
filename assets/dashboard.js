@@ -128,8 +128,9 @@
     html += '<div class="grid">';
     // progres vs target
     var target = cfg.target || {}; var perJenis = count(d, 'jenis');
-    Object.keys(target).forEach(function (k) { if (!(k in perJenis) && !STATE.jenis && Number(target[k]) > 0) perJenis[k] = 0; });
-    html += panel('span-5 enter', 'Progres menuju target', 'per jenis kegiatan', rowsTarget(perJenis, target));
+    // Tiga sumber data selalu tampil; Isian mandiri tanpa target minimal (hanya jumlah)
+    ['Wawancara', 'Del Talks', 'Isian mandiri'].concat(Object.keys(target)).forEach(function (k) { if (!(k in perJenis) && !STATE.jenis && (Number(target[k]) > 0 || k === 'Isian mandiri')) perJenis[k] = 0; });
+    html += panel('span-5 enter', 'Progres menuju target', 'target minimal per jenis kegiatan', rowsTarget(perJenis, target));
     // weekly
     var mulaiTxt = minggu.mulai ? minggu.mulai.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
     html += panel('span-7 enter', 'Lembar masuk per minggu', 'menurut tanggal unggah ke INBOX', '<div class="scroll-x">' + weeklyCols(minggu) + '</div>' + '<div class="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Geser ke samping untuk melihat semua kolom</div>', 'M1 = minggu ' + (cfg.tanggalMulai ? 'pertama studi' : 'lembar pertama diunggah') + (mulaiTxt ? ' (mulai ' + mulaiTxt + ')' : '') + ', M2 = minggu berikutnya, dan seterusnya. Kolom gelap = minggu berjalan.');
