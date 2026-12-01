@@ -110,6 +110,9 @@
     $('#scope').textContent = active.length ? 'Menampilkan ' + fmt(d.length) + ' lembar dan ' + fmt(t.length) + ' temuan sesuai filter.' : 'Menampilkan seluruh data.';
 
     var suara = d.reduce(function (s, x) { return s + (x.jenis === 'Del Talks' ? 2 : 1); }, 0);
+    // Target suara = jumlah target per jenis (Del Talks dihitung dua suara); target 0 berarti tanpa target
+    var tgt = cfg.target || {};
+    var targetSuara = Object.keys(tgt).reduce(function (s, k) { return s + (Number(tgt[k]) || 0) * (k === 'Del Talks' ? 2 : 1); }, 0);
     var regs = Object.keys(count(d, 'regional')).length;
     var minggu = weekly(d, cfg.tanggalMulai);
     var lastW = minggu.length ? minggu[minggu.length - 1].n : 0;
@@ -117,7 +120,7 @@
     var html = '';
     html += '<section class="kpis enter" aria-label="Ringkasan">' +
       kpi('Lembar temuan masuk', fmt(d.length), '', lastW ? '<span class="up">+' + lastW + '</span> minggu ini' : '<span class="flat">belum ada minggu ini</span>') +
-      kpi('Suara alumni', fmt(suara), '', 'Del Talks dihitung dua suara') +
+      kpi('Suara alumni', fmt(suara), targetSuara && !active.length ? '/ ' + fmt(targetSuara) : '', 'Del Talks dihitung dua suara') +
       kpi('Temuan terkode', fmt(t.length), '', d.length ? (t.length / d.length).toFixed(1) + ' temuan per lembar' : '—') +
       kpi('Regional terwakili', regs, '/ 6', regs < 6 ? (6 - regs) + ' regional belum ada suara' : 'semua regional terwakili') +
       '</section>';
@@ -125,7 +128,7 @@
     html += '<div class="grid">';
     // progres vs target
     var target = cfg.target || {}; var perJenis = count(d, 'jenis');
-    Object.keys(target).forEach(function (k) { if (!(k in perJenis) && !STATE.jenis) perJenis[k] = 0; });
+    Object.keys(target).forEach(function (k) { if (!(k in perJenis) && !STATE.jenis && Number(target[k]) > 0) perJenis[k] = 0; });
     html += panel('span-5 enter', 'Progres menuju target', 'per jenis kegiatan', rowsTarget(perJenis, target), 'Garis tegak = target. Target diatur di tab Config.');
     // weekly
     var mulaiTxt = cfg.tanggalMulai ? new Date(cfg.tanggalMulai).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
@@ -295,7 +298,7 @@
       var n = 2 + (i % 4);
       for (var k = 0; k < n; k++) { var tt = T[(i + k * 3) % T.length]; tem.push({ id: kode + '-' + (k + 1), kode: kode, jenis: j, angkatan: dok[i].angkatan, regional: r, keterlibatan: l, rq: tt[0], tema: tt[1], kode_induk: tt[2], kutipan: tt[3], makna: tt[4] }); }
     }
-    return { diperbarui: new Date().toISOString(), config: { tanggalMulai: '2026-11-17', target: { 'Wawancara': 12, 'Del Talks': 40, 'Isian mandiri': 30 } }, dokumen: dok, temuan: tem };
+    return { diperbarui: new Date().toISOString(), config: { tanggalMulai: '2026-11-17', target: { 'Wawancara': 70, 'Del Talks': 15 } }, dokumen: dok, temuan: tem };
   }
 
   document.addEventListener('DOMContentLoaded', load);
