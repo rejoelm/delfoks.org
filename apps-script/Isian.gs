@@ -13,7 +13,7 @@
  *                                     menunggu steward menghapus awalan itu sebelum diproses
  *   MANDIRI_MAKS_PER_JAM angka        (bawaan: 20)   batas kiriman per jam untuk seluruh situs
  *   TEMPLATE_DOC_ID      ID dokumen   (bawaan: TEMPLATE di folder 00)
- *   TARGET_MANDIRI       angka        (opsional)     target lembar isian mandiri di dashboard
+ *   TARGET_MANDIRI       angka        (disarankan)   target lembar isian mandiri; garis target di dashboard
  */
 
 var TEMPLATE_DOC_ID_BAWAAN = '1Y9wgHWMA0dxu1LWhWinGNFkWORajpbCxanOga-KFtIA';

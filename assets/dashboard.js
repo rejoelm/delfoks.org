@@ -194,7 +194,7 @@
     }).join('') + '</div>';
   }
   function rowsTarget(o, target) {
-    var keys = sortedKeys(o, ['Wawancara', 'Del Talks', 'FGD', 'Voice note', 'Anotasi AD-ART']); if (!keys.length) return empty();
+    var keys = sortedKeys(o, ['Wawancara', 'Del Talks', 'Isian mandiri', 'Anotasi AD-ART']); if (!keys.length) return empty();
     var max = Math.max.apply(null, keys.map(function (k) { return Math.max(o[k], target[k] || 0); })) || 1;
     return '<div class="rows">' + keys.map(function (k) {
       var v = o[k], tg = target[k], pct = Math.round(100 * v / max), hit = tg && v >= tg;
@@ -245,12 +245,12 @@
       '<div><h3>Kode induk</h3><table class="gt">' + kd + '</table>' +
       '<h3>Istilah lain</h3><table class="gt">' +
       '<tr><td><b>M1, M2, …</b></td><td>Minggu ke-1, ke-2, dan seterusnya sejak studi dimulai' + (cfg.tanggalMulai ? ' (' + esc(new Date(cfg.tanggalMulai).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })) + ')' : '') + '.</td></tr>' +
-      '<tr><td><b>Lembar temuan</b></td><td>Satu dokumen hasil satu kegiatan (satu wawancara, satu obrolan Del Talks, satu FGD, satu voice note, atau satu isian mandiri dari halaman Isi Suara), berisi beberapa temuan.</td></tr>' +
+      '<tr><td><b>Lembar temuan</b></td><td>Satu dokumen hasil satu kegiatan (satu wawancara, satu obrolan Del Talks, atau satu isian mandiri dari halaman Isi Suara), berisi beberapa temuan.</td></tr>' +
       '<tr><td><b>Temuan</b></td><td>Satu baris tema + kutipan + makna yang dicatat pewawancara; satu lembar biasanya berisi 3–7 temuan.</td></tr>' +
       '<tr><td><b>Suara</b></td><td>Jumlah alumni yang didengar. Del Talks melibatkan dua alumni, jadi dihitung dua suara.</td></tr>' +
       '<tr><td><b>Del Talks</b></td><td>Obrolan 20–40 menit antara dua alumni dengan kartu pemandu, direkam atau dirangkum.</td></tr>' +
       '<tr><td><b>Keterlibatan</b></td><td><i>aktif</i> = ikut kegiatan alumni dalam 2 tahun terakhir; <i>pernah aktif</i> = pernah, lalu mundur; <i>pasif</i> = tidak pernah terlibat.</td></tr>' +
-      '<tr><td><b>Kode dokumen</b></td><td>Misal <code>T-2014-2016-R2-007</code>: jenis (W wawancara, T Del Talks, F FGD, V voice note, M isian mandiri), rentang angkatan, regional (R1 Sumut, R2 Sumsel-Jabodetabek, R3 Bandung, R4 Jateng-DIY, R5 Jatim-Indonesia Timur, R6 luar negeri), nomor urut. Tidak ada nama.</td></tr>' +
+      '<tr><td><b>Kode dokumen</b></td><td>Misal <code>T-2014-2016-R2-007</code>: jenis (W wawancara, T Del Talks, M isian mandiri), rentang angkatan, regional (R1 Sumut, R2 Sumsel-Jabodetabek, R3 Bandung, R4 Jateng-DIY, R5 Jatim-Indonesia Timur, R6 luar negeri), nomor urut. Tidak ada nama.</td></tr>' +
       '<tr><td><b>Target</b></td><td>Jumlah lembar yang ingin dicapai per jenis kegiatan, ditetapkan tim riset di awal studi.</td></tr>' +
       '</table></div></div>';
   }
@@ -265,7 +265,7 @@
 
   // ---------- demo data ----------
   function demoData() {
-    var regs = REG_ORDER.slice(0, 5), lv = LVL_ORDER, jenis = ['Del Talks', 'Del Talks', 'Del Talks', 'Wawancara', 'Voice note', 'Del Talks', 'FGD'];
+    var regs = REG_ORDER.slice(0, 5), lv = LVL_ORDER, jenis = ['Del Talks', 'Del Talks', 'Isian mandiri', 'Wawancara', 'Isian mandiri', 'Del Talks', 'Isian mandiri'];
     var struktur = ['cocok dengan catatan', 'terlalu rumit', 'cocok dengan catatan', 'tidak tahu', 'terlalu rumit', 'sangat cocok'];
     var iuran = ['setuju bersyarat', 'setuju bersyarat', 'lebih baik sukarela', 'setuju wajib', 'tolak', 'setuju bersyarat'];
     var kes = ['relawan', 'anggota saja', 'donatur', 'pengurus regional', 'relawan', 'belum tahu'];
@@ -290,12 +290,12 @@
     for (var i = 0; i < 31; i++) {
       var j = jenis[i % jenis.length], r = regs[regPick[i]], l = lv[lvPick[i]];
       var dt = new Date(start.getTime() + dayPick[i] * 864e5);
-      var kode = (j === 'Wawancara' ? 'W' : j === 'FGD' ? 'F' : j === 'Voice note' ? 'V' : 'T') + '-20' + (11 + (i % 5) * 3) + '-R' + (regs.indexOf(r) + 1) + '-' + String(++seq).padStart(3, '0');
+      var kode = (j === 'Wawancara' ? 'W' : j === 'Isian mandiri' ? 'M' : 'T') + '-20' + (11 + (i % 5) * 3) + '-R' + (regs.indexOf(r) + 1) + '-' + String(++seq).padStart(3, '0');
       dok.push({ kode: kode, jenis: j, tanggal: dt.toISOString().slice(0, 10), angkatan: '20' + (11 + (i % 5) * 3) + '-20' + (13 + (i % 5) * 3), regional: r, keterlibatan: l, sikap_awal: ['mendukung', 'kritis', 'tidak peduli'][i % 3], struktur: struktur[i % 6], iuran: iuran[i % 6], kesediaan: kes[i % 6], perasaan: pers[i % 6], harus_diubah: hd[i % 6] });
       var n = 2 + (i % 4);
       for (var k = 0; k < n; k++) { var tt = T[(i + k * 3) % T.length]; tem.push({ id: kode + '-' + (k + 1), kode: kode, jenis: j, angkatan: dok[i].angkatan, regional: r, keterlibatan: l, rq: tt[0], tema: tt[1], kode_induk: tt[2], kutipan: tt[3], makna: tt[4] }); }
     }
-    return { diperbarui: new Date().toISOString(), config: { tanggalMulai: '2026-11-17', target: { 'Wawancara': 12, 'Del Talks': 40, 'FGD': 6, 'Voice note': 30 } }, dokumen: dok, temuan: tem };
+    return { diperbarui: new Date().toISOString(), config: { tanggalMulai: '2026-11-17', target: { 'Wawancara': 12, 'Del Talks': 40, 'Isian mandiri': 30 } }, dokumen: dok, temuan: tem };
   }
 
   document.addEventListener('DOMContentLoaded', load);

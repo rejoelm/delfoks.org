@@ -46,8 +46,9 @@ var REGIONAL_CODE = {
 };
 
 var JENIS_PREFIX = {
-  'wawancara': 'W', 'del talks': 'T', 'fgd': 'F', 'voice note': 'V', 'anotasi ad-art': 'A', 'anotasi ad/art': 'A',
-  'isian mandiri': 'M'
+  // Sumber data studi: wawancara, Del Talks, isian mandiri (FGD dan voice note tidak dipakai)
+  'wawancara': 'W', 'del talks': 'T', 'isian mandiri': 'M',
+  'anotasi ad-art': 'A', 'anotasi ad/art': 'A'
 };
 
 // ===================== MENU & TRIGGER =====================
@@ -132,6 +133,9 @@ function prosesSatuDokumen_(file, cfg) {
   var privat = found.PRIVAT ? kvTable_(found.PRIVAT) : {};
 
   var jenis = pilih_(meta, 'jenis kegiatan');
+  if (!JENIS_PREFIX[jenis.toLowerCase()]) {
+    throw new Error('Jenis kegiatan "' + jenis + '" tidak dikenal. Tulis persis: Wawancara atau Del Talks.');
+  }
   var angkatan = pilih_(meta, 'angkatan');
   var regional = pilih_(meta, 'regional');
   var kode = buatKode_(jenis, angkatan, regional);
@@ -330,9 +334,8 @@ function getPublicData_(cfg) {
 }
 
 function targetPublik_(cfg) {
-  var t = { 'Wawancara': Number(cfg.TARGET_WAWANCARA || 0), 'Del Talks': Number(cfg.TARGET_DELTALKS || 0), 'FGD': Number(cfg.TARGET_FGD || 0), 'Voice note': Number(cfg.TARGET_VOICENOTE || 0) };
-  if (Number(cfg.TARGET_MANDIRI || 0) > 0) t['Isian mandiri'] = Number(cfg.TARGET_MANDIRI);
-  return t;
+  // Isian mandiri selalu tampil di dashboard; garis target muncul bila TARGET_MANDIRI diisi
+  return { 'Wawancara': Number(cfg.TARGET_WAWANCARA || 0), 'Del Talks': Number(cfg.TARGET_DELTALKS || 0), 'Isian mandiri': Number(cfg.TARGET_MANDIRI || 0) };
 }
 
 function getDashboardData() {
@@ -341,12 +344,7 @@ function getDashboardData() {
   var temuan = sheetToObjects_(ss.getSheetByName('Temuan'));
   var dokumen = sheetToObjects_(ss.getSheetByName('Dokumen'));
 
-  var target = {
-    'Wawancara': Number(cfg.TARGET_WAWANCARA || 0),
-    'Del Talks': Number(cfg.TARGET_DELTALKS || 0),
-    'FGD': Number(cfg.TARGET_FGD || 0),
-    'Voice note': Number(cfg.TARGET_VOICENOTE || 0)
-  };
+  var target = targetPublik_(cfg);
 
   var perJenis = {};
   var perRegional = {};

@@ -82,7 +82,7 @@ function render(d){
   var app=document.getElementById('app');
   var html='';
   html+='<div class="grid g4">'+
-    '<div class="card"><h2>Lembar temuan masuk</h2><div class="big">'+d.totalDokumen+'</div><div class="sub">wawancara, Del Talks, FGD, voice note</div></div>'+
+    '<div class="card"><h2>Lembar temuan masuk</h2><div class="big">'+d.totalDokumen+'</div><div class="sub">wawancara, Del Talks, isian mandiri</div></div>'+
     '<div class="card"><h2>Suara alumni</h2><div class="big">'+d.totalSuara+'</div><div class="sub">Del Talks dihitung 2 suara</div></div>'+
     '<div class="card"><h2>Temuan terkode</h2><div class="big">'+d.totalTemuan+'</div><div class="sub">baris tema + kutipan + makna</div></div>'+
     '<div class="card"><h2>Regional terwakili</h2><div class="big">'+Object.keys(d.perRegional).length+' / 6</div><div class="sub">'+esc(Object.keys(d.perRegional).join(', ')||'—')+'</div></div>'+
