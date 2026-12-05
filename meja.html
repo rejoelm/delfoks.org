@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script>/* alamat bersih: /isi.html → /isi */(function(){var p=location.pathname,c=p.replace(/(\.html)+$/,"").replace(/\/index$/,"/");if(c!==p)history.replaceState(null,"",c+location.search+location.hash)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meja Rapat — Del Folks</title>
 <meta name="description" content="Ambil suara alumni dan susun menjadi pasal AD/ART atau harapan Del Folks. Seret, kelompokkan, jadikan usulan.">
@@ -13,8 +14,8 @@
 <meta name="theme-color" content="#005ca3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261201c">
-<link rel="stylesheet" href="assets/meja/meja.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261205">
+<link rel="stylesheet" href="/assets/meja/meja.css">
 <style>
   main.meja-page{max-width:1240px;margin:0 auto;padding:84px max(20px,env(safe-area-inset-right)) 60px max(20px,env(safe-area-inset-left))}
   main.meja-page h1{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.12;letter-spacing:-0.02em;margin:0 0 8px}
@@ -24,14 +25,14 @@
 </head>
 <body>
 <header class="topbar"><div class="in">
-  <a class="brand" href="index.html" aria-label="Del Folks, beranda"><img src="assets/mark.svg" alt=""><span>Del Folks</span></a>
+  <a class="brand" href="/" aria-label="Del Folks, beranda"><img src="/assets/mark.svg" alt=""><span>Del Folks</span></a>
   <nav class="nav" aria-label="Utama">
-    <a href="index.html">Beranda</a>
-    <a href="studi.html">Studi</a>
-    <a href="isi.html">Isi Suara</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="meja.html" aria-current="page">Meja Rapat</a>
-    <a href="index.html#adart">AD/ART</a>
+    <a href="/">Beranda</a>
+    <a href="/studi">Studi</a>
+    <a href="/isi">Isi Suara</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/meja" aria-current="page">Meja Rapat</a>
+    <a href="/#adart">AD/ART</a>
   </nav>
 </div></header>
 
@@ -43,9 +44,9 @@
 
 <footer><div class="in">
   <span>Del Folks · Alumni SMA Unggul Del</span>
-  <a href="dashboard.html">Dashboard</a>
+  <a href="/dashboard">Dashboard</a>
 </div></footer>
-<script src="assets/config.js?v=20261201c"></script>
-<script type="module" src="assets/meja/meja.js"></script>
+<script src="/assets/config.js?v=20261205"></script>
+<script type="module" src="/assets/meja/meja.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /**
- * ISIAN MANDIRI — formulir di delfolks.org/isi.html
+ * ISIAN MANDIRI — formulir di delfolks.org/isi
  * ------------------------------------------------------------
  * Pengunjung mengisi formulir di situs → doPost() menerima jawabannya →
  *   1. menyalin TEMPLATE Lembar Temuan ke folder 10 INBOX dan mengisi kelima tabelnya
@@ -190,7 +190,7 @@ function buatLembarMandiri_(d, cfg, tinjau) {
   var cara = body.findText('Cara pakai');
   if (cara) {
     cara.getElement().getParent().asParagraph().setText(
-      'Lembar ini dibuat otomatis dari formulir isian mandiri di delfolks.org/isi.html pada ' +
+      'Lembar ini dibuat otomatis dari formulir isian mandiri di delfolks.org/isi pada ' +
       Utilities.formatDate(kini, tz, 'd MMM yyyy HH:mm') + '. Isinya ditulis sendiri oleh alumni; kolom makna dan refleksi sengaja kosong sampai tim studi mengodenya.');
   }
 

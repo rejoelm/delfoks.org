@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script>/* alamat bersih: /isi.html → /isi */(function(){var p=location.pathname,c=p.replace(/(\.html)+$/,"").replace(/\/index$/,"/");if(c!==p)history.replaceState(null,"",c+location.search+location.hash)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isi Suara — Del Folks</title>
 <meta name="description" content="Tidak sempat ngobrol? Tulis sendiri pandanganmu tentang Del Folks. Tanpa nama, 10–15 menit, langsung masuk ke dashboard studi alumni.">
@@ -13,24 +14,24 @@
 <meta name="theme-color" content="#007cc2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261201c">
+<link rel="stylesheet" href="/assets/style.css?v=20261205">
 </head>
 <body>
 <header class="topbar"><div class="in">
-  <a class="brand" href="index.html" aria-label="Del Folks, beranda"><img src="assets/mark.svg" alt=""><span>Del Folks</span></a>
+  <a class="brand" href="/" aria-label="Del Folks, beranda"><img src="/assets/mark.svg" alt=""><span>Del Folks</span></a>
   <nav class="nav" aria-label="Utama">
-    <a href="index.html">Beranda</a>
-    <a href="studi.html">Studi</a>
-    <a href="isi.html" aria-current="page">Isi Suara</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="meja.html">Meja Rapat</a>
-    <a href="index.html#adart">AD/ART</a>
+    <a href="/">Beranda</a>
+    <a href="/studi">Studi</a>
+    <a href="/isi" aria-current="page">Isi Suara</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/meja">Meja Rapat</a>
+    <a href="/#adart">AD/ART</a>
   </nav>
 </div></header>
 
 <main class="prose isi">
   <h1>Isi Suara</h1>
-  <p class="lead">Tidak sempat ikut Del Talks atau wawancara? Tulis sendiri pandangan Anda di sini. Jawaban masuk sebagai satu lembar temuan, tanpa nama, dan langsung tampil di <a href="dashboard.html">dashboard</a> bersama suara alumni lain.</p>
+  <p class="lead">Tidak sempat ikut Del Talks atau wawancara? Tulis sendiri pandangan Anda di sini. Jawaban masuk sebagai satu lembar temuan, tanpa nama, dan langsung tampil di <a href="/dashboard">dashboard</a> bersama suara alumni lain.</p>
   <p class="muted isi-meta">Sekitar 10–15 menit. Jawab pertanyaan yang ingin Anda jawab saja; minimal satu.</p>
 
   <div id="tutup" class="alert info" role="status" hidden></div>
@@ -98,7 +99,7 @@
 
     <fieldset class="blok">
       <legend><span class="no">3</span>Pilihan singkat</legend>
-      <p class="bantu">Boleh dilewati. Draft AD/ART bisa dibaca di <a id="link-adart" href="index.html#adart">halaman AD/ART</a>.</p>
+      <p class="bantu">Boleh dilewati. Draft AD/ART bisa dibaca di <a id="link-adart" href="/#adart">halaman AD/ART</a>.</p>
 
       <fieldset class="kolom">
         <legend>Peran yang bersedia Anda ambil</legend>
@@ -160,18 +161,18 @@
   <section id="terima" class="terima" hidden tabindex="-1" aria-labelledby="terima-h">
     <h2 id="terima-h">Terima kasih, suara Anda sudah masuk</h2>
     <p id="terima-p"></p>
-    <p class="aksi"><a class="btn" href="dashboard.html">Lihat dashboard</a> <a class="btn ghost" href="meja.html">Buka Meja Rapat</a></p>
+    <p class="aksi"><a class="btn" href="/dashboard">Lihat dashboard</a> <a class="btn ghost" href="/meja">Buka Meja Rapat</a></p>
     <p class="muted">Ajak satu teman seangkatan mengisi juga; makin banyak regional yang bersuara, makin kuat dasar AD/ART nanti.</p>
   </section>
 </main>
 
 <footer><div class="in">
   <span>Del Folks · Alumni SMA Unggul Del</span>
-  <a href="studi.html">Tentang studi</a>
-  <a href="dashboard.html">Dashboard</a>
+  <a href="/studi">Tentang studi</a>
+  <a href="/dashboard">Dashboard</a>
 </div></footer>
 
-<script src="assets/config.js?v=20261201c"></script>
-<script src="assets/isi.js?v=20261201c"></script>
+<script src="/assets/config.js?v=20261205"></script>
+<script src="/assets/isi.js?v=20261205"></script>
 </body>
 </html>

@@ -6,11 +6,11 @@ Situs Del Folks (alumni SMA Unggul Del): beranda, tentang studi, dan dashboard p
 - `assets/config.js` — isi `endpoint` dengan URL Web app Apps Script (`.../exec`) setelah di-deploy.
 - `dashboard.html?demo` menampilkan data contoh.
 
-## Isian mandiri (`isi.html`)
+## Isian mandiri (`/isi`)
 
 Alumni bisa menulis sendiri jawaban enam pertanyaan studi. Alurnya:
 
-1. `isi.html` mengirim jawaban ke `endpoint` (Apps Script, `doPost` di `apps-script/Isian.gs`).
+1. `/isi` mengirim jawaban ke `endpoint` (Apps Script, `doPost` di `apps-script/Isian.gs`).
 2. Apps Script menyalin TEMPLATE Lembar Temuan ke folder **10 INBOX**, mengisi kelima tabelnya (jenis `Isian mandiri`, kode `M-…`), lalu langsung memprosesnya seperti lembar panitia: data privat ke berkas steward, temuan ke Sheet 09, lembar pindah ke **11 DIPROSES**.
 3. Dashboard dan Meja Rapat membaca Sheet 09 seperti biasa.
 

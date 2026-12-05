@@ -296,7 +296,7 @@ export default function Meja() {
         </div>
       </div>
 
-      {err ? <p className="meja-err" role="alert">{err} <a href="dashboard.html">Buka Dashboard</a></p> : null}
+      {err ? <p className="meja-err" role="alert">{err} <a href="/dashboard">Buka Dashboard</a></p> : null}
       {!data && !err ? <p className="muted">Memuat suara alumni…</p> : null}
       <p className="sr-only" role="status">{announce}</p>
 
@@ -344,7 +344,7 @@ export default function Meja() {
             <button type="button" className="ghost small" onClick={salin}>{copied ? "Tersalin" : "Salin teks"}</button>
           </div>
           <textarea readOnly value={usulan} rows={Math.min(24, usulan.split("\n").length + 1)} aria-labelledby="usulan-h" />
-          <p className="muted small">Tempel sebagai komentar di <a href={window.DELFOLKS?.adart || "index.html#adart"} target="_blank" rel="noopener">draft AD/ART</a>, atau kirim ke narahubung lewat WhatsApp.</p>
+          <p className="muted small">Tempel sebagai komentar di <a href={window.DELFOLKS?.adart || "/#adart"} target="_blank" rel="noopener">draft AD/ART</a>, atau kirim ke narahubung lewat WhatsApp.</p>
         </section>
       ) : null}
     </div>

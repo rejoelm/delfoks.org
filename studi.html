@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
+<script>/* alamat bersih: /isi.html → /isi */(function(){var p=location.pathname,c=p.replace(/(\.html)+$/,"").replace(/\/index$/,"/");if(c!==p)history.replaceState(null,"",c+location.search+location.hash)})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tentang Studi — Del Folks</title>
 <meta name="description" content="Bagaimana studi alumni SMA Unggul Del dijalankan, bagaimana anonimitas dijaga, dan cara ikut bersuara.">
@@ -13,18 +14,18 @@
 <meta name="theme-color" content="#007cc2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261201c">
+<link rel="stylesheet" href="/assets/style.css?v=20261205">
 </head>
 <body>
 <header class="topbar"><div class="in">
-  <a class="brand" href="index.html" aria-label="Del Folks, beranda"><img src="assets/mark.svg" alt=""><span>Del Folks</span></a>
+  <a class="brand" href="/" aria-label="Del Folks, beranda"><img src="/assets/mark.svg" alt=""><span>Del Folks</span></a>
   <nav class="nav" aria-label="Utama">
-    <a href="index.html">Beranda</a>
-    <a href="studi.html" aria-current="page">Studi</a>
-    <a href="isi.html">Isi Suara</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="meja.html">Meja Rapat</a>
-    <a href="index.html#adart">AD/ART</a>
+    <a href="/">Beranda</a>
+    <a href="/studi" aria-current="page">Studi</a>
+    <a href="/isi">Isi Suara</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/meja">Meja Rapat</a>
+    <a href="/#adart">AD/ART</a>
   </nav>
 </div></header>
 
@@ -48,7 +49,7 @@
   <ol>
     <li><b>Wawancara mendalam</b> — 8–12 alumni dari tema yang paling kontroversial.</li>
     <li><b>Del Talks</b> — dua alumni ngobrol 20–40 menit dengan delapan kartu pemandu, lalu merangkum atau merekam. Satu obrolan menghasilkan dua suara.</li>
-    <li><b>Isian mandiri</b> — enam pertanyaan yang sama dijawab sendiri lewat <a href="isi.html">formulir Isi Suara</a>. Satu isian menjadi satu lembar temuan berkode M.</li>
+    <li><b>Isian mandiri</b> — enam pertanyaan yang sama dijawab sendiri lewat <a href="/isi">formulir Isi Suara</a>. Satu isian menjadi satu lembar temuan berkode M.</li>
   </ol>
   <p>Di luar lembar temuan, draft AD/ART terbuka untuk dikomentari pasal per pasal dan diuji lewat <b>Q-sort</b> 25 pernyataan.</p>
 
@@ -66,7 +67,7 @@
   <table>
     <tr><th>Cara</th><th>Waktu</th><th>Langkah</th></tr>
     <tr><td>Ngobrol (Del Talks)</td><td>20–40 menit</td><td>Tunggu ajakan dari teman penggerak, atau minta diajak lewat kontak di bawah.</td></tr>
-    <tr><td>Isi sendiri</td><td>10–15 menit</td><td>Buka <a href="isi.html">Isi Suara</a>, jawab pertanyaan yang ingin kamu jawab. Langsung tampil di dashboard tanpa nama.</td></tr>
+    <tr><td>Isi sendiri</td><td>10–15 menit</td><td>Buka <a href="/isi">Isi Suara</a>, jawab pertanyaan yang ingin kamu jawab. Langsung tampil di dashboard tanpa nama.</td></tr>
     <tr><td>Komentari draft AD/ART</td><td>10 menit</td><td>Buka tautan anotasi (dibagikan di grup), tandai pasal yang kamu suka, ragukan, atau tolak.</td></tr>
     <tr><td>Q-sort</td><td>10 menit</td><td>Susun 25 pernyataan dari paling setuju ke paling tidak setuju.</td></tr>
     <tr><td>Jadi penggerak</td><td>3 obrolan dalam 4 minggu</td><td>Ikut pelatihan 1 jam, lalu ajak 2–4 alumni yang jarang muncul.</td></tr>
@@ -79,10 +80,10 @@
 
 <footer><div class="in">
   <span>Del Folks · Alumni SMA Unggul Del</span>
-  <a href="dashboard.html">Dashboard</a>
+  <a href="/dashboard">Dashboard</a>
 </div></footer>
 
-<script src="assets/config.js?v=20261201c"></script>
+<script src="/assets/config.js?v=20261205"></script>
 <script>
 (function(){var c=window.DELFOLKS||{};document.getElementById('pub-date').textContent=c.targetPublikasi||'tanggal yang akan diumumkan';
 if(c.kontakWA){var k=document.getElementById('kontak');k.innerHTML=(c.kontakNama?c.kontakNama+' — ':'')+'<a href="https://wa.me/'+c.kontakWA+'?text=Halo%2C%20saya%20alumni%20SMA%20Unggul%20Del%20dan%20ingin%20bertanya%20tentang%20studi%20Del%20Folks." target="_blank" rel="noopener">WhatsApp narahubung</a> (juga untuk minta masuk grup alumni)';}})();

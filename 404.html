@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>
+/* Alamat lama atau salah ketik (/isi.html, /isi.html.html, /isi/) diarahkan ke alamat bersih */
+(function () {
+  var p = location.pathname, c = p.replace(/(\.html)+$/i, '').replace(/\/+$/, '').toLowerCase();
+  var n = c.replace(/^\//, ''), kenal = { '': '/', 'index': '/', 'studi': '/studi', 'isi': '/isi', 'dashboard': '/dashboard', 'meja': '/meja' };
+  if (kenal.hasOwnProperty(n) && kenal[n] !== p) location.replace(kenal[n] + location.search + location.hash);
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Halaman tidak ditemukan — Del Folks</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261205">
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="/" aria-label="Del Folks, beranda"><img src="/assets/mark.svg" alt=""><span>Del Folks</span></a>
+  <nav class="nav" aria-label="Utama">
+    <a href="/">Beranda</a>
+    <a href="/studi">Studi</a>
+    <a href="/isi">Isi Suara</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/meja">Meja Rapat</a>
+    <a href="/#adart">AD/ART</a>
+  </nav>
+</div></header>
+<main class="prose">
+  <h1>Halaman tidak ditemukan</h1>
+  <p class="lead">Alamat ini tidak ada di delfolks.org. Mungkin salah ketik, atau tautannya sudah lama.</p>
+  <p><a class="btn" href="/">Kembali ke beranda</a> <a class="btn ghost" href="/isi">Isi suara</a></p>
+</main>
+</body>
+</html>

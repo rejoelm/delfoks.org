@@ -12,7 +12,7 @@
  *      - menyamarkan nama informan yang muncul di kutipan → "[nama]"
  *      - memindahkan dokumen ke folder 11 DIPROSES
  *   3. doGet() menyajikan dashboard web yang membaca tab Temuan & Dokumen.
- *   4. doPost() (berkas Isian.gs) menerima isian mandiri dari delfolks.org/isi.html,
+ *   4. doPost() (berkas Isian.gs) menerima isian mandiri dari delfolks.org/isi,
  *      membuat lembar di 10 INBOX dari TEMPLATE, lalu langsung memprosesnya.
  */
 
