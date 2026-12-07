@@ -331,8 +331,15 @@ function getPublicData_(cfg) {
       tanggalPublikasi: String(cfg.TANGGAL_PUBLIKASI || ''),
       target: targetPublik_(cfg)
     },
-    dokumen: dok, temuan: tem
+    dokumen: dok.map(semuaTeks_), temuan: tem.map(semuaTeks_)
   };
+}
+
+// Sel yang berisi angka saja (misalnya jawaban "1") dibaca Sheets sebagai angka; situs mengharapkan teks
+function semuaTeks_(o) {
+  var r = {};
+  for (var k in o) r[k] = o[k] === null || o[k] === undefined ? '' : String(o[k]);
+  return r;
 }
 
 function targetPublik_(cfg) {

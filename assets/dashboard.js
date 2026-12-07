@@ -39,7 +39,7 @@
     }
     setStatus('warn', 'Memuat data…');
     var url = CFG.endpoint + (CFG.endpoint.indexOf('?') > -1 ? '&' : '?') + 'format=json&_=' + Date.now();
-    fetch(url, { redirect: 'follow' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    fetch(url, { redirect: 'follow' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(teksSemua)
       .then(function (j) {
         if (!j || !j.dokumen) throw new Error('Format data tidak dikenali');
         RAW = j; render();
@@ -215,6 +215,13 @@
   }
   function senin(dt) { var x = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
   // M1 = minggu (Senin–Minggu) tanggalMulai bila diisi, kalau tidak minggu lembar pertama diunggah
+  // Isian berupa angka saja (misalnya "1") datang sebagai number; samakan semua isian menjadi teks
+  function teksSemua(j) {
+    ['dokumen', 'temuan'].forEach(function (k) {
+      (j && j[k] || []).forEach(function (o) { Object.keys(o).forEach(function (f) { if (o[f] == null) o[f] = ''; else if (typeof o[f] !== 'string') o[f] = String(o[f]); }); });
+    });
+    return j;
+  }
   function weekly(d, mulai) {
     var tg = d.map(function (x) { return tgl(x.diunggah) || tgl(x.tanggal); }).filter(Boolean);
     var awal = tgl(mulai) || (tg.length ? new Date(Math.min.apply(null, tg)) : null);
