@@ -59,6 +59,9 @@ function onOpen() {
     .addItem('Pasang trigger 15 menit', 'pasangTrigger')
     .addItem('Hapus semua trigger', 'hapusTrigger')
     .addItem('Buka URL dashboard', 'tampilkanUrlDashboard')
+    .addSeparator()
+    .addItem('Cadangkan sekarang', 'cadangkanSekarang')
+    .addItem('Pasang cadangan harian', 'pasangCadangan')
     .addToUi();
 }
 
