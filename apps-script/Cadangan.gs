@@ -84,7 +84,9 @@ function cadangkanHarian() {
 // Salinan berupa nilai saja (rumus dibekukan), di spreadsheet baru tanpa skrip terikat.
 function salinStatis_(sumber, nama, folder) {
   var baru = SpreadsheetApp.create(nama);
+  DriveApp.getFileById(baru.getId()).moveTo(folder); // langsung ke folder terbatas, sebelum diisi
   var bawaan = baru.getSheets()[0];
+  bawaan.setName('__kosong_' + Date.now()); // hindari bentrok dengan tab bernama "Sheet1"
   sumber.getSheets().forEach(function (sh) {
     var c = sh.copyTo(baru);
     c.setName(sh.getName());
@@ -92,7 +94,6 @@ function salinStatis_(sumber, nama, folder) {
     if (r > 0 && k > 0) c.getRange(1, 1, r, k).setValues(sh.getRange(1, 1, r, k).getValues());
   });
   baru.deleteSheet(bawaan);
-  DriveApp.getFileById(baru.getId()).moveTo(folder);
   return baru;
 }
 
