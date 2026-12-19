@@ -134,6 +134,8 @@
     // weekly
     var mulaiTxt = minggu.mulai ? minggu.mulai.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
     html += panel('span-7 enter', 'Lembar masuk per minggu', 'menurut tanggal unggah ke INBOX', '<div class="scroll-x">' + weeklyCols(minggu) + '</div>' + '<div class="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Geser ke samping untuk melihat semua kolom</div>', 'M1 = minggu ' + (cfg.tanggalMulai ? 'pertama studi' : 'lembar pertama diunggah') + (mulaiTxt ? ' (mulai ' + mulaiTxt + ')' : '') + ', M2 = minggu berikutnya, dan seterusnya. Kolom gelap = minggu berjalan.');
+    // HARNESS VARIAN (sementara): tempat "Ringkasan setiap suara", hanya dengan ?__variant=…
+    if (window.__DF_VARIAN) html += '<div class="span-12" id="suara-slot"></div>';
     // coverage weave (signature)
     html += panel('span-7 enter', 'Cakupan suara', 'regional × tingkat keterlibatan', '<div class="scroll-x">' + weave(d) + '</div>' + '<div class="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Geser ke samping untuk melihat semua kolom</div>', null, '<div class="legend"><span><i class="c"></i>sudah terwakili, makin gelap makin banyak</span><span><i class="g"></i>belum ada suara — prioritas ajakan berikutnya</span></div>');
     // per RQ
@@ -156,10 +158,11 @@
     html += panel('span-8 enter', '“Satu hal yang harus diubah”', hd.length + ' jawaban terbaru', hd.length ? '<ul class="list">' + hd.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : empty(), null);
     // findings
     var latest = t.slice().reverse();
-    html += panel('span-12 enter', 'Temuan terbaru', 'anonim · ' + fmt(latest.length) + ' temuan', findings(latest.slice(0, 12)) + (latest.length > 12 ? '<div class="more"><button class="btn ghost" id="more" type="button">Tampilkan 12 berikutnya</button></div>' : ''), null);
+    if (!window.__DF_VARIAN) html += panel('span-12 enter', 'Temuan terbaru', 'anonim · ' + fmt(latest.length) + ' temuan', findings(latest.slice(0, 12)) + (latest.length > 12 ? '<div class="more"><button class="btn ghost" id="more" type="button">Tampilkan 12 berikutnya</button></div>' : ''), null);
     html += panel('span-12 enter', 'Keterangan istilah', 'cara membaca dashboard ini', glossary(cfg), null);
     html += '</div>';
     $('#app').innerHTML = html;
+    if (window.__DF_VARIAN) { window.__DF_LAST = { dokumen: d, temuan: t, state: STATE, RQ_LABEL: RQ_LABEL, RQ_FULL: RQ_FULL }; document.dispatchEvent(new CustomEvent('df:render')); }
 
     markScrollable();
     var shown = 12;

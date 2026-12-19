@@ -1,0 +1,168 @@
+/* ============================================================
+   HARNESS VARIAN (sementara) — hanya dimuat lewat ?__variant=…
+   Bagian 1: pemilih varian. Sengaja di luar sistem desain Del Folks.
+   Bagian 2: tiga susunan "Ringkasan setiap suara" memakai token situs.
+   ============================================================ */
+
+html:has(.variant-page){overflow-x:clip}
+
+.variant-page{
+  container:variant-page / inline-size;
+  margin-inline:calc(50% - 50vw);
+  padding:24px 20px;
+}
+.variant-layout{
+  display:flex;flex-direction:column;gap:16px;
+  max-width:1140px;margin-inline:auto;
+}
+.variant-stage{min-width:0}
+
+.variant-picker{
+  all:unset;display:none;flex-direction:column;gap:16px;
+  max-height:calc(100dvh - 48px);overflow-y:auto;scrollbar-width:none;
+  padding:6px;border-radius:14px;
+  background:rgb(20 20 20 / 0.92);
+  box-shadow:inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  font:13px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  user-select:none;
+}
+.variant-picker-group{display:flex;flex-direction:column;gap:2px}
+.variant-picker-heading{
+  display:flex;align-items:center;gap:6px;padding:4px 10px 6px;
+  font-size:11px;font-weight:500;color:rgb(255 255 255 / 0.45);
+}
+.variant-picker button{
+  all:unset;flex:none;padding:8px 10px;border-radius:8px;font:inherit;
+  color:rgb(255 255 255 / 0.6);cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  transition:color 200ms ease-out,font-weight 200ms ease-out;
+}
+.variant-picker button:hover{color:rgb(255 255 255 / 0.85)}
+.variant-picker button[aria-pressed="true"]{background:rgb(255 255 255 / 0.14);color:rgb(255 255 255);font-weight:500}
+.variant-picker button:focus-visible{outline:2px solid rgb(255 255 255 / 0.7);outline-offset:2px}
+
+.variant-picker-select{position:relative;align-self:flex-start;max-width:100%;color:rgb(255 255 255)}
+.variant-picker-select select{
+  all:unset;box-sizing:border-box;max-width:100%;
+  padding:10px 36px 10px 16px;border-radius:999px;
+  background:rgb(20 20 20 / 0.92);
+  box-shadow:inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  font:500 13px/1 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  cursor:pointer;
+}
+.variant-picker-select select:focus-visible{outline:2px solid rgb(255 255 255 / 0.7);outline-offset:2px}
+.variant-picker-select svg{position:absolute;top:50%;right:14px;translate:0 -50%;pointer-events:none;color:rgb(255 255 255 / 0.6)}
+
+/* 208px daftar + 24px jarak + 1140px lebar produksi */
+@container variant-page (min-width:1372px){
+  .variant-layout{display:grid;grid-template-columns:208px 1140px;justify-content:center;gap:24px;align-items:start;max-width:none}
+  .variant-picker{display:flex;position:sticky;top:82px}
+  .variant-picker-select{display:none}
+}
+.variant-page.picker-off .variant-picker,
+.variant-page.picker-off .variant-picker-select{display:none}
+.variant-page.picker-off .variant-layout{display:flex;max-width:1140px}
+
+/* ============================================================
+   Bagian 2 — isi varian (token Del Folks)
+   ============================================================ */
+.sv header{flex-wrap:wrap;row-gap:2px}
+.sv .sv-intro{font-size:13.5px;color:var(--ink-2);margin:-4px 0 14px;max-width:var(--measure)}
+
+.sv-src{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.sv-src.m{background:var(--toba-soft);color:var(--toba-text)}
+.sv-src.w{background:var(--ungu-soft);color:var(--ungu)}
+.sv-src.t{background:var(--oker-soft);color:var(--ink-2)}
+.sv-kode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:500;color:var(--ink-2);overflow-wrap:anywhere}
+.sv-who{font-size:12.5px;color:var(--ink-3);margin:2px 0 0;max-width:none}
+.sv-kosong{font-size:13px;color:var(--ink-3);margin:10px 0 0}
+
+/* sikap: tiga pilihan singkat */
+.sv-sikap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.sv-sikap dt{font-size:11px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em}
+.sv-sikap dd{margin:1px 0 0;font-size:13px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.sv-sikap dd.nil{font-weight:400;color:var(--ink-3)}
+
+.sv-ubah{font-size:13.5px;margin:12px 0 0;max-width:none}
+.sv-lbl{display:block;font-size:11px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em}
+
+/* jawaban per pertanyaan */
+.sv-jawab{margin:12px 0 0;display:grid;gap:10px}
+.sv-jawab dt{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-2)}
+.sv-jawab dd{margin:3px 0 0;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.sv-jawab dd + dd{margin-top:10px}
+.sv-q{font-style:italic;margin:0;max-width:none}
+.sv-q::before{content:"“"}.sv-q::after{content:"”"}
+.sv-tema{font-weight:600;margin:0 0 2px;max-width:none}
+.sv-makna{font-size:13px;color:var(--ink-2);margin:3px 0 0;max-width:none}
+.sv-temalist{margin:0;padding-left:16px}
+.sv-temalist li{margin:1px 0}
+.sv-temalist .lain{list-style:none;margin-left:-16px;color:var(--ink-3);font-size:12.5px}
+.klem{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.sv-card .klem{-webkit-line-clamp:2}
+.klem.k5{-webkit-line-clamp:5}
+
+/* tombol buka-tutup: beda dari teks lewat warna, bobot dan ikon */
+.sv-buka{
+  appearance:none;border:0;background:none;padding:6px 0;margin:8px 0 -4px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;min-height:32px;
+  font:inherit;font-size:13px;font-weight:600;color:var(--toba-text);text-align:start;
+}
+.sv-buka[hidden]{display:none}
+.sv-buka.kecil{font-size:12.5px;min-height:28px;padding:4px 0;margin:2px 0 -2px}
+.sv-buka svg{width:14px;height:14px;flex:none;transition:rotate 150ms var(--ease)}
+.sv-buka[aria-expanded="true"] svg{rotate:90deg}
+@media (hover:hover){.sv-buka:hover{color:var(--toba);text-decoration:underline;text-underline-offset:3px}}
+@media (prefers-reduced-motion:reduce){.sv-buka svg{transition:none}}
+
+/* ---------- Varian 1: kartu per suara ---------- */
+.sv-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;align-items:start}
+.sv-card{background:var(--paper);border-radius:8px;padding:14px 14px 12px;min-width:0}
+.sv-card.buka{grid-column:1 / -1;padding:16px 18px 14px}
+.sv-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0}
+.sv-card.buka .sv-jawab{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 28px;align-items:start}
+.sv-card.buka .sv-sikap{max-width:560px}
+
+/* ---------- Varian 2: per pertanyaan ---------- */
+.sv-rqblok{padding:18px 0 4px;border-top:1px solid var(--line-2)}
+.sv-rqblok:first-of-type{border-top:0;padding-top:2px}
+.sv-rqblok h3{display:flex;align-items:center;gap:8px;font-size:15px}
+.sv-tanya{font-size:13.5px;color:var(--ink-2);margin:4px 0 12px}
+.sv-dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;align-items:start}
+.sv-kol h4{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.sv-ans{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sv-ans li{background:var(--paper);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.sv-ans .sv-who{margin-top:5px}
+@media (max-width:760px){.sv-dua{grid-template-columns:1fr}}
+
+/* ---------- Varian 3: tabel ringkas ---------- */
+.sv-t{width:100%;border-collapse:collapse;font-size:13.5px;--minw:960px}
+.sv-t .sv-kode,.sv-t .sv-nw{white-space:nowrap}
+.sv-t .sv-n{display:none}
+.sv-t th,.sv-t td{padding:9px 10px;text-align:left;vertical-align:top;border-top:1px solid var(--line-2)}
+.sv-t th:first-child,.sv-t td:first-child{padding-left:0}
+.sv-t thead th{border-top:0;font-size:11.5px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.sv-t tbody th{font-weight:400}
+.sv-rowbtn{
+  appearance:none;border:0;background:none;padding:4px 0;margin:-4px 0;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;min-height:28px;font:inherit;color:var(--toba-text);text-align:left;
+}
+.sv-rowbtn .sv-kode{color:var(--toba-text);font-weight:600}
+.sv-rowbtn svg{width:14px;height:14px;flex:none;transition:rotate 150ms var(--ease)}
+.sv-rowbtn[aria-expanded="true"] svg{rotate:90deg}
+@media (hover:hover){.sv-rowbtn:hover .sv-kode{text-decoration:underline;text-underline-offset:3px}}
+@media (prefers-reduced-motion:reduce){.sv-rowbtn svg{transition:none}}
+.sv-t td.nil{color:var(--ink-3)}
+.sv-t .sv-ubahsel{max-width:280px}
+.sv-detail td{background:var(--paper);padding:14px 16px 16px;border-top:0}
+.sv-detail td:first-child{padding-left:16px}
+.sv-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 20px;margin:0}
+.sv-meta dt{font-size:11px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.03em}
+.sv-meta dd{margin:1px 0 0;font-size:13.5px}
+.sv-detail .sv-jawab{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 28px;align-items:start;margin-top:16px}
+@media (max-width:760px){
+  .sv-t{--minw:0px}
+  .sv-t .sv-x{display:none}
+  .sv-t .sv-n{display:block;margin:4px 0 0 20px}
+  .sv-t th,.sv-t td{padding:9px 6px}
+}
