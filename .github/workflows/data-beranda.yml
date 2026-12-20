@@ -1,0 +1,44 @@
+name: Perbarui data beranda
+
+# Setiap hari mengambil data publik dari Apps Script dan memperbarui salinan tersimpan di index.html,
+# yang tampil bila pengunjung tidak bisa menjangkau Google. Bisa juga dijalankan manual dari tab Actions.
+on:
+  schedule:
+    - cron: "41 21 * * *" # 04.41 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: data-beranda
+  cancel-in-progress: false
+
+jobs:
+  perbarui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Ambil data dan perbarui index.html
+        run: node tools/data-beranda.js
+
+      - name: Simpan bila berubah
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Tidak ada perubahan."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Beranda: data tersimpan diperbarui otomatis" -- index.html
+          git push
+          # minta GitHub Pages membangun ulang; push dari token Actions tidak selalu memicunya
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Permintaan build Pages ditolak; situs diperbarui pada build berikutnya."

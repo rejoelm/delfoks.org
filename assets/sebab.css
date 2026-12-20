@@ -16,7 +16,6 @@
 .sa-status{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .sa-status li{padding:4px 11px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:0.8125rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .sa-status li b{color:var(--ink);font-weight:700}
-.sa-status .sa-st-awas{background:var(--oker-soft);border-color:transparent;color:var(--sa-tanda);font-weight:600}
 
 .sa-kendali{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 22px;margin-bottom:12px}
 .sa-segmen{border:0;margin:0;padding:0;display:inline-flex;background:var(--paper);border-radius:8px;padding:3px}

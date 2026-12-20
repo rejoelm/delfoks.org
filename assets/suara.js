@@ -666,7 +666,38 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (J.net) { J.lebar = 0; gambarPeta(); } tandaiKlem(); });
   }
 
+  // Teks pertanyaan, sama dengan RQ_FULL di dashboard.js; dipakai bila pemanggil tidak mengirimkannya (beranda).
+  var RQ_FULL_BAWAAN = {
+    RQ1: 'Apa makna Del Folks bagi alumni, dan apa yang Anda harapkan darinya?',
+    RQ2: 'Menurutmu apakah mayoritas alumni saat ini bergerak sendiri-sendiri? Apa yang menghambat untuk alumni lebih kompak?',
+    RQ3: 'Program apa yang dianggap paling bernilai dan dibutuhkan saat ini dan ke depan?',
+    RQ4: 'Bagaimana harapan Anda terhadap struktur, iuran, pembagian regional, dan pemilihan ketua?',
+    RQ5: 'Tata kelola seperti apa yang membuat alumni percaya?',
+    RQ6: 'Menurutmu peran apa yang bersedia diambil alumni, dengan syarat apa?'
+  };
+
+  // Frasa 2–3 kata yang dipakai bersama oleh paling banyak lembar, dengan aturan yang sama seperti
+  // "Paling banyak dipakai bersama" di peta suara. Tanpa DOM: dipakai beranda dan tools/data-beranda.js.
+  // data = { dokumen, temuan, RQ_FULL? }; hasil = [{ teks, lembar }]
+  function frasaTeratas(data, maks) {
+    var rqFull = (data && data.RQ_FULL) || RQ_FULL_BAWAAN, per = {}, df = {}, F = {}, k;
+    GEMA = {}; Object.keys(rqFull).forEach(function (q) { ambilFitur(rqFull[q], GEMA, true); }); TANYA_ISIAN.forEach(function (q) { ambilFitur(q, GEMA, true); });
+    BENTUK = {}; LEMAH = {}; catat = true;
+    ((data && data.temuan) || []).forEach(function (t) { ambilFitur(t.kutipan, per[t.kode] || (per[t.kode] = {}), true); });
+    ((data && data.dokumen) || []).forEach(function (d) { if (d.harus_diubah) ambilFitur(d.harus_diubah, per[d.kode] || (per[d.kode] = {}), true); });
+    catat = false;
+    Object.keys(per).forEach(function (kd) { for (var w in per[kd]) df[w] = (df[w] || 0) + 1; });
+    for (k in df) if (frasa(k) && df[k] >= (LEMAH[k] ? 3 : 2) && !gema(k, df)) F[k] = df[k];
+    Object.keys(F).forEach(function (f) { bagian(f).forEach(function (s) { if (F[f] && F[s] && F[s] <= F[f] + 1) delete F[s]; }); });
+    Object.keys(F).forEach(function (f) { if (bagian(f).some(function (s) { return F[s] >= 2 * F[f]; })) delete F[f]; });
+    // jawaban kosong seperti "belum terpikirkan" atau "tidak tahu" bukan tema: frasa harus memuat satu kata isi
+    Object.keys(F).forEach(function (f) { if (!f.split(' ').some(isi)) delete F[f]; });
+    return Object.keys(F).sort(function (x, y) { return F[y] - F[x] || (x < y ? -1 : 1); }).slice(0, maks || 6)
+      .map(function (f) { return { teks: tampil(f), lembar: F[f] }; });
+  }
+
   window.DFSuara = {
+    frasaTeratas: frasaTeratas,
     // data = { dokumen, temuan, state, RQ_LABEL, RQ_FULL }, sudah difilter oleh dashboard.js
     render: function (data) {
       akar = document.getElementById('app');
