@@ -5,6 +5,10 @@ Situs Del Folks (alumni SMA Unggul Del): beranda, tentang studi, dan dashboard p
 - Situs statis, GitHub Pages, tanpa build.
 - `assets/config.js` — isi `endpoint` dengan URL Web app Apps Script (`.../exec`) setelah di-deploy.
 - `dashboard.html?demo` menampilkan data contoh.
+- Dashboard memuat dua panel dari `assets/suara.js`, tepat di bawah "Cakupan suara":
+  - **Peta suara menurut nada**: satu titik = satu lembar, dikelompokkan menurut kolom `perasaan`. Kaitan = dua lembar memakai kata kunci yang sama (tiap lembar menyimpan 3 kaitan terkuatnya); pita antarkelompok = jumlah kaitan di antara dua kelompok. Frasa = 2–3 kata berurutan yang dipakai minimal dua lembar; frasa yang hanya mengulang kalimat pertanyaan dibuang. Daftar kata umum (`STOP`), kata fungsi (`FUNG`) dan padanan kata (`PETA`) ada di awal berkas itu dan boleh ditambah.
+  - **Suara per pertanyaan**: tiap RQ dengan frasa/kata yang paling sering disebut, jawaban dari situs di kiri dan temuan wawancara di kanan. Panel ini menggantikan "Temuan terbaru".
+  - Semuanya dihitung di peramban dari data publik yang sama; tidak ada kolom baru di Sheet 09.
 
 ## Isian mandiri (`/isi`)
 

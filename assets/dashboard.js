@@ -134,13 +134,13 @@
     // weekly
     var mulaiTxt = minggu.mulai ? minggu.mulai.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
     html += panel('span-7 enter', 'Lembar masuk per minggu', 'menurut tanggal unggah ke INBOX', '<div class="scroll-x">' + weeklyCols(minggu) + '</div>' + '<div class="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Geser ke samping untuk melihat semua kolom</div>', 'M1 = minggu ' + (cfg.tanggalMulai ? 'pertama studi' : 'lembar pertama diunggah') + (mulaiTxt ? ' (mulai ' + mulaiTxt + ')' : '') + ', M2 = minggu berikutnya, dan seterusnya. Kolom gelap = minggu berjalan.');
-    // HARNESS VARIAN (sementara): tempat "Ringkasan setiap suara", hanya dengan ?__variant=…
-    if (window.__DF_VARIAN) html += '<div class="span-12" id="suara-slot"></div>';
     // coverage weave (signature)
     html += panel('span-7 enter', 'Cakupan suara', 'regional × tingkat keterlibatan', '<div class="scroll-x">' + weave(d) + '</div>' + '<div class="swipe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Geser ke samping untuk melihat semua kolom</div>', null, '<div class="legend"><span><i class="c"></i>sudah terwakili, makin gelap makin banyak</span><span><i class="g"></i>belum ada suara — prioritas ajakan berikutnya</span></div>');
     // per RQ
     var perRQ = count(t, 'rq');
     html += panel('span-5 enter', 'Temuan per pertanyaan penelitian', '', rows(perRQ, { order: ['RQ1', 'RQ2', 'RQ3', 'RQ4', 'RQ5', 'RQ6'], label: function (k) { return k + ' ' + (RQ_LABEL[k] || ''); }, title: function (k) { return RQ_FULL[k] || k; }, cls: 'toba2' }), 'RQ = pertanyaan penelitian (research question). Ketuk atau arahkan kursor ke label untuk membaca pertanyaan lengkapnya; daftar lengkap ada di Keterangan istilah di bawah.');
+    // peta suara menurut nada + suara per pertanyaan (diisi assets/suara.js)
+    html += '<div class="span-12" id="suara-peta"></div><div class="span-12" id="suara-rq"></div>';
     // kode induk
     var perKode = {}; t.forEach(function (x) { var k = (x.kode_induk || '').split(/[\s:]+/)[0]; if (k) perKode[k] = (perKode[k] || 0) + 1; });
     html += panel('span-4 enter', 'Temuan per kode induk', '', rows(perKode, { title: function (k) { return KODE_FULL[k] || k; } }), 'Kode induk = kategori tema dalam codebook analisis.');
@@ -156,22 +156,12 @@
     // harus diubah
     var hd = d.map(function (x) { return x.harus_diubah; }).filter(Boolean).slice(-12).reverse();
     html += panel('span-8 enter', '“Satu hal yang harus diubah”', hd.length + ' jawaban terbaru', hd.length ? '<ul class="list">' + hd.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : empty(), null);
-    // findings
-    var latest = t.slice().reverse();
-    if (!window.__DF_VARIAN) html += panel('span-12 enter', 'Temuan terbaru', 'anonim · ' + fmt(latest.length) + ' temuan', findings(latest.slice(0, 12)) + (latest.length > 12 ? '<div class="more"><button class="btn ghost" id="more" type="button">Tampilkan 12 berikutnya</button></div>' : ''), null);
     html += panel('span-12 enter', 'Keterangan istilah', 'cara membaca dashboard ini', glossary(cfg), null);
     html += '</div>';
     $('#app').innerHTML = html;
-    if (window.__DF_VARIAN) { window.__DF_LAST = { dokumen: d, temuan: t, state: STATE, RQ_LABEL: RQ_LABEL, RQ_FULL: RQ_FULL }; document.dispatchEvent(new CustomEvent('df:render')); }
+    if (window.DFSuara) window.DFSuara.render({ dokumen: d, temuan: t, state: STATE, RQ_LABEL: RQ_LABEL, RQ_FULL: RQ_FULL });
 
     markScrollable();
-    var shown = 12;
-    var mb = $('#more');
-    if (mb) mb.addEventListener('click', function () {
-      shown += 12; var box = mb.parentNode.previousSibling ? mb.parentNode.parentNode : null;
-      mb.parentNode.insertAdjacentHTML('beforebegin', findings(latest.slice(shown - 12, shown)));
-      if (shown >= latest.length) mb.parentNode.remove();
-    });
     requestAnimationFrame(function () { document.querySelectorAll('[data-w]').forEach(function (el) { el.style.setProperty('--w', el.getAttribute('data-w') + '%'); }); document.querySelectorAll('[data-h]').forEach(function (el) { el.style.setProperty('--h', el.getAttribute('data-h') + '%'); }); });
   }
 
@@ -275,18 +265,12 @@
       '<tr><td><b>Temuan</b></td><td>Satu baris tema + kutipan + makna yang dicatat pewawancara; satu lembar biasanya berisi 3–7 temuan.</td></tr>' +
       '<tr><td><b>Suara</b></td><td>Jumlah alumni yang didengar. Del Talks melibatkan dua alumni, jadi dihitung dua suara.</td></tr>' +
       '<tr><td><b>Del Talks</b></td><td>Obrolan 20–40 menit antara dua alumni dengan kartu pemandu, direkam atau dirangkum.</td></tr>' +
+      '<tr><td><b>Nada</b></td><td>Perasaan dominan percakapan yang dicatat sekali per lembar: antusias, campur, hati-hati, masa bodoh, atau kecewa.</td></tr>' +
+      '<tr><td><b>Kaitan</b></td><td>Dua lembar memakai frasa atau kata kunci yang sama. Kaitan menandai kemiripan kata, bukan kesamaan pendapat.</td></tr>' +
       '<tr><td><b>Keterlibatan</b></td><td><i>aktif</i> = ikut kegiatan alumni dalam 2 tahun terakhir; <i>pernah aktif</i> = pernah, lalu mundur; <i>pasif</i> = tidak pernah terlibat.</td></tr>' +
       '<tr><td><b>Kode dokumen</b></td><td>Misal <code>T-2014-2016-R2-007</code>: jenis (W wawancara, T Del Talks, M isian mandiri), rentang angkatan, regional (R1 Sumut, R2 Sumsel-Jabodetabek, R3 Bandung, R4 Jateng-DIY, R5 Jatim-Indonesia Timur, R6 luar negeri), nomor urut. Tidak ada nama.</td></tr>' +
       '<tr><td><b>Target</b></td><td>Jumlah lembar yang ingin dicapai per jenis kegiatan, ditetapkan tim riset di awal studi.</td></tr>' +
       '</table></div></div>';
-  }
-
-  function findings(list) {
-    if (!list.length) return empty();
-    return list.map(function (x) {
-      return '<article class="finding"><div class="meta"><span class="tag">' + esc(x.rq) + '</span>' + (x.kode_induk ? '<span class="tag k">' + esc(x.kode_induk) + '</span>' : '') + '<span>' + esc(x.jenis) + ' · angkatan ' + esc(x.angkatan) + ' · ' + esc(x.regional) + ' · ' + esc(x.keterlibatan) + '</span></div>' +
-        (x.tema ? '<div class="tema">' + esc(x.tema) + '</div>' : '') + (x.kutipan ? '<p class="q">' + esc(x.kutipan) + '</p>' : '') + (x.makna ? '<p class="m">' + esc(x.makna) + '</p>' : '') + '</article>';
-    }).join('');
   }
 
   // ---------- demo data ----------
