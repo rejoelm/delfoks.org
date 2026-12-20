@@ -34,7 +34,7 @@
   <h1>Studi Alumni untuk Merancang Del Folks</h1>
   <p class="lead" style="font-size:17px;color:var(--ink-2);margin-top:12px">Draft AD/ART Del Folks sudah ada. Yang belum ada adalah bukti bahwa rancangan itu sesuai dengan apa yang diinginkan dan sanggup dijalankan alumni. Studi ini mengumpulkan bukti itu dulu, sebelum apa pun disahkan.</p>
 
-  <h2>Apa yang ingin dijawab</h2>
+  <h2 id="rq">Apa yang ingin dijawab</h2>
   <table>
     <tr><th>Kode</th><th>Pertanyaan</th></tr>
     <tr><td>RQ1</td><td>Apa makna Del Folks bagi alumni, dan apa yang Anda harapkan darinya?</td></tr>
@@ -67,13 +67,23 @@
   <p>Pilih yang paling ringan buatmu. Semua sama berharganya.</p>
   <table>
     <tr><th>Cara</th><th>Waktu</th><th>Langkah</th></tr>
-    <tr><td>Ngobrol (Del Talks)</td><td>20–40 menit</td><td>Tunggu ajakan dari teman penggerak, atau minta diajak lewat kontak di bawah.</td></tr>
+    <tr><td>Ngobrol (Del Talks)</td><td>20–40 menit</td><td>Tunggu ajakan dari teman penggerak, minta diajak lewat kontak di bawah, atau <a href="#adakan-del-talks">adakan sendiri di kotamu</a>.</td></tr>
     <tr><td>Isi sendiri</td><td>10–15 menit</td><td>Buka <a href="/isi">Isi Suara</a>, jawab pertanyaan yang ingin kamu jawab. Langsung tampil di dashboard tanpa nama.</td></tr>
     <tr><td>Komentari draft AD/ART</td><td>10 menit</td><td>Buka tautan anotasi (dibagikan di grup), tandai pasal yang kamu suka, ragukan, atau tolak.</td></tr>
     <tr><td>Q-sort</td><td>10 menit</td><td>Susun 25 pernyataan dari paling setuju ke paling tidak setuju.</td></tr>
     <tr><td>Jadi penggerak</td><td>3 obrolan dalam 4 minggu</td><td>Ikut pelatihan 1 jam, lalu ajak 2–4 alumni yang jarang muncul.</td></tr>
   </table>
   <div class="callout">Kontak tim studi: <span id="kontak">akan diumumkan di grup alumni</span>. Hasil lengkap dibagikan terbuka pada <b id="pub-date">—</b>.</div>
+
+  <h2 id="adakan-del-talks">Mengadakan Del Talks di kotamu</h2>
+  <p>Del Talks tidak harus menunggu panitia. Kalau beberapa alumni di kotamu sudah biasa kumpul, obrolan itu bisa langsung jadi suara untuk studi.</p>
+  <ol>
+    <li>Ajak alumni di kotamu, berapa pun jumlahnya. Lintas angkatan lebih baik. Bertemu langsung, lewat Zoom, atau campuran sama-sama bisa.</li>
+    <li>Pakai <a href="#rq">enam pertanyaan di atas</a> sebagai pemandu. Tidak harus semuanya; ikuti yang paling ramai dibahas.</li>
+    <li>Tunjuk satu orang pencatat. Tulis poin-poin pembicaraan per pertanyaan, tanpa nama orang. Kalimat yang kuat boleh ditulis apa adanya.</li>
+    <li>Minta izin dulu sebelum memotret, lalu ambil satu atau dua foto bersama.</li>
+    <li>Kirim notulen dan foto ke panitia lewat <span id="kirim-dt">kontak tim studi di atas</span>. Sertakan kota, tanggal, kira-kira jumlah peserta, angkatan yang hadir, dan lama obrolan. Panitia memasukkannya ke data studi dan ke <a href="/galeri">Galeri</a>.</li>
+  </ol>
 
   <h2>Siapa yang menjalankan</h2>
   <p>Tim riset lintas angkatan yang bukan calon pengurus. Pewawancara dan penggerak dilatih untuk mendengar, bukan membela rancangan. Analisis memakai analisis tematik dengan dua pengode independen, dan hasilnya ditulis sebagai laporan kajian yang bisa dipertanggungjawabkan secara akademis.</p>
@@ -87,7 +97,8 @@
 <script src="/assets/config.js?v=20261207"></script>
 <script>
 (function(){var c=window.DELFOLKS||{};document.getElementById('pub-date').textContent=c.targetPublikasi||'tanggal yang akan diumumkan';
-if(c.kontakWA){var k=document.getElementById('kontak');k.innerHTML=(c.kontakNama?c.kontakNama+' — ':'')+'<a href="https://wa.me/'+c.kontakWA+'?text=Halo%2C%20saya%20alumni%20SMA%20Unggul%20Del%20dan%20ingin%20bertanya%20tentang%20studi%20Del%20Folks." target="_blank" rel="noopener">WhatsApp narahubung</a> (juga untuk minta masuk grup alumni)';}})();
+if(c.kontakWA){var k=document.getElementById('kontak');k.innerHTML=(c.kontakNama?c.kontakNama+' — ':'')+'<a href="https://wa.me/'+c.kontakWA+'?text=Halo%2C%20saya%20alumni%20SMA%20Unggul%20Del%20dan%20ingin%20bertanya%20tentang%20studi%20Del%20Folks." target="_blank" rel="noopener">WhatsApp narahubung</a> (juga untuk minta masuk grup alumni)';
+var t=document.getElementById('kirim-dt');t.innerHTML='<a href="https://wa.me/'+c.kontakWA+'?text=Halo%2C%20saya%20ingin%20mengirim%20notulen%20dan%20foto%20Del%20Talks%20dari%20kota%20___." target="_blank" rel="noopener">WhatsApp narahubung</a>';}})();
 </script>
 </body>
 </html>
