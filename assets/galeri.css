@@ -1,0 +1,83 @@
+/* Galeri obrolan alumni — dipakai hanya oleh galeri.html */
+.galeri-page{padding-top:36px}
+.g-hero{max-width:46rem;margin-bottom:8px}
+.g-hero .lead{font-size:17px;color:var(--ink-2);margin:12px 0 0;max-width:60ch;text-wrap:pretty}
+.g-angka{margin:14px 0 0;font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.g-lompat{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.g-lompat a{display:inline-flex;align-items:baseline;gap:6px;min-height:36px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;box-sizing:border-box}
+.g-lompat a span{font-weight:500;color:var(--ink-3);font-variant-numeric:tabular-nums}
+@media (hover:hover){.g-lompat a:hover{border-color:var(--ink-3);color:var(--ink)}}
+
+.g-acara{
+  display:grid;gap:18px 40px;
+  grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  grid-template-areas:"foto head" "foto teks";
+  grid-template-rows:auto 1fr;
+  align-items:start;align-content:start;
+  margin-top:48px;padding-top:40px;border-top:1px solid var(--line);
+  scroll-margin-top:76px;
+}
+.g-head{grid-area:head}
+.g-grid{grid-area:foto}
+.g-teks{grid-area:teks}
+.g-tgl{margin:0 0 4px;font-size:14px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.g-head h2{font-size:clamp(24px,3vw,30px);line-height:1.15;letter-spacing:-0.02em}
+.g-jenis{margin:6px 0 0;font-size:15px;font-weight:600;color:var(--ink-2)}
+.g-ket{margin:10px 0 0;color:var(--ink-2);text-wrap:pretty}
+.g-sub{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:0;margin:0 0 8px}
+.g-rekap{list-style:none;margin:0;padding:0}
+.g-rekap li{position:relative;padding-left:18px;margin:0 0 10px;line-height:1.55;text-wrap:pretty}
+.g-rekap li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+.g-kosong{margin:0;padding:12px 14px;border-radius:var(--radius-sm);background:var(--paper-2);color:var(--ink-2);font-size:14.5px}
+
+/* Kisi foto: yang pertama besar, sisanya berpasangan */
+.g-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-foto{display:block;position:relative;border-radius:var(--radius);overflow:hidden;background:var(--paper-2);line-height:0}
+.g-foto img{display:block;width:100%;height:auto}
+.g-utama{grid-column:1/-1}
+.g-grid[data-n="2"] .g-utama{grid-column:auto}
+.g-grid[data-n="1"]{grid-template-columns:minmax(0,26rem)}
+.g-foto:focus-visible{outline:3px solid var(--toba-2);outline-offset:3px}
+@media (hover:hover){
+  .g-foto img{transition:transform .35s var(--ease)}
+  .g-foto:hover img{transform:scale(1.025)}
+}
+@media (prefers-reduced-motion:reduce){.g-foto img{transition:none}.g-foto:hover img{transform:none}}
+
+.g-tutup{margin:56px 0 0;padding-top:24px;border-top:1px solid var(--line);color:var(--ink-2);max-width:62ch}
+
+@media (max-width:900px){
+  .g-acara{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "foto" "teks";grid-template-rows:none;gap:16px;margin-top:36px;padding-top:32px}
+}
+@media (max-width:420px){
+  .g-grid{gap:6px}
+  .g-foto{border-radius:var(--radius-sm)}
+}
+
+/* Penampil foto */
+.g-lihat{
+  width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;
+  background:#080d1a;color:#fff;
+  display:none;grid-template-rows:auto minmax(0,1fr) auto;
+}
+.g-lihat[open]{display:grid}
+.g-lihat::backdrop{background:rgba(8,13,26,.6)}
+.g-lihat-bar{display:flex;align-items:center;gap:12px;padding:10px max(12px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left))}
+.g-lihat-j{margin:0 auto 0 0;font-size:14px;font-weight:600;color:#e7edf5;font-variant-numeric:tabular-nums}
+.g-lihat-fig{margin:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:4px 16px}
+.g-lihat-fig img{display:block;max-width:100%;max-height:calc(100dvh - 170px);width:auto;height:auto;border-radius:6px;object-fit:contain}
+.g-lihat-fig figcaption{max-width:60ch;font-size:14px;line-height:1.5;color:#cdd6e2;text-align:center;text-wrap:balance}
+.g-lihat-nav{display:flex;justify-content:center;gap:12px;padding:6px 16px max(14px,env(safe-area-inset-bottom))}
+.g-tombol{
+  display:inline-grid;place-items:center;width:44px;height:44px;padding:0;
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;
+}
+.g-tombol svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-tombol:focus-visible{outline:2px solid #8cc8f0;outline-offset:2px}
+.g-tombol[hidden]{display:none}
+@media (hover:hover){.g-tombol:hover{background:rgba(255,255,255,.18)}}
+@media (prefers-reduced-motion:no-preference){
+  .g-lihat[open]{animation:g-muncul .18s var(--ease)}
+  @keyframes g-muncul{from{opacity:0}to{opacity:1}}
+}
+@media (forced-colors:active){.g-tombol{border-color:ButtonText}}
