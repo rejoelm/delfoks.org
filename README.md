@@ -17,6 +17,10 @@ Situs Del Folks (alumni SMA Unggul Del): beranda, tentang studi, dan dashboard p
   - Daftar faktor (nama, nama pendek, jenis, kelompok, arti) ada di awal `assets/sebab.js` dan harus sama dengan tab "Faktor Sebab-Akibat".
 - Galeri (`/galeri`) berisi foto dan rekap singkat tiap kumpul alumni. Halamannya statis (`galeri.html`, `assets/galeri.css`, `assets/galeri.js`); foto ada di `assets/galeri/` dalam dua ukuran, `<tanggal>-<kota>-NN-640.jpg` dan `-1600.jpg`, tanpa data EXIF/lokasi. Untuk menambah pertemuan: siapkan kedua ukuran foto, lalu salin satu blok `<article class="g-acara">` dan sesuaikan tanggal, rekap, teks alt, dan jumlah foto (`data-n`). Rekap ditulis tanpa nama orang.
 
+## Me2Mentor
+
+Me2Mentor punya situs sendiri di [me2mentor.delfolks.org](https://me2mentor.delfolks.org) (repo `rejoelm/me2mentor`). Di situs ini hanya ada tautan menu "Me2Mentor" dan `mentor.html`, yang mengalihkan alamat lama `/mentor` ke halaman daftar di subdomain.
+
 ## Isian mandiri (`/isi`)
 
 Alumni bisa menulis sendiri jawaban enam pertanyaan studi. Alurnya:
