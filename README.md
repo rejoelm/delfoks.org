@@ -9,6 +9,10 @@ Situs Del Folks (alumni SMA Unggul Del): beranda, tentang studi, dan dashboard p
   - **Peta suara menurut nada**: satu titik = satu lembar, dikelompokkan menurut kolom `perasaan`. Kaitan = dua lembar memakai kata kunci yang sama (tiap lembar menyimpan 3 kaitan terkuatnya); pita antarkelompok = jumlah kaitan di antara dua kelompok. Frasa = 2–3 kata berurutan yang dipakai minimal dua lembar; frasa yang hanya mengulang kalimat pertanyaan dibuang. Daftar kata umum (`STOP`), kata fungsi (`FUNG`) dan padanan kata (`PETA`) ada di awal berkas itu dan boleh ditambah.
   - **Suara per pertanyaan**: tiap RQ dengan frasa/kata yang paling sering disebut, jawaban dari situs di kiri dan temuan wawancara di kanan. Panel ini menggantikan "Temuan terbaru".
   - Semuanya dihitung di peramban dari data publik yang sama; tidak ada kolom baru di Sheet 09.
+- Meja Rapat (`/meja`) memuat bagian **Akar masalah menurut alumni** di bawah meja kartu, dari `assets/sebab.js` dan `assets/sebab.css` (semua kelas berawalan `sa-`):
+  - Peta alir sebab → akibat, rincian kutipan, daftar akar atau perantara, dan tabel semua tautan. Tebal pita = jumlah lembar yang menyebut tautan itu.
+  - Datanya salinan, bukan data langsung: `assets/data/sebab-tautan.json` (satu baris per tautan: `id` temuan, `lembar`, sebab `s`, akibat `a`, dasar `d`) dan `assets/data/sebab-temuan.json` (kutipan publik tiap temuan). Sumbernya tab "Kode Sebab-Akibat" di Sheet 09. Setelah panitia meninjau kode, ganti kedua berkas itu, ubah tanggal "Data per" di `meja.html`, dan naikkan `?v=` pada berkas data di `assets/sebab.js`.
+  - Daftar faktor (nama, nama pendek, jenis, kelompok, arti) ada di awal `assets/sebab.js` dan harus sama dengan tab "Faktor Sebab-Akibat".
 
 ## Isian mandiri (`/isi`)
 
