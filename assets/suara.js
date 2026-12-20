@@ -137,7 +137,7 @@
   var BENTUK = {}, LEMAH = {}; // bentuk asli tiap frasa; frasa tiga kata yang tengahnya kata fungsi
   // Frasa yang hanya mengulang kalimat pertanyaan ("pembagian regional", "bergerak sendiri-sendiri") tidak
   // dihitung sebagai frasa responden. Sumbernya: teks RQ di dashboard dan pertanyaan di halaman Isi Suara.
-  var GEMA = {}, TANYA_ISIAN = [
+  var GEMA = {}, GEMA_RQ = {}, TANYA_ISIAN = [
     'Apa makna Del Folks bagi Anda, dan apa yang Anda harapkan darinya?',
     'Menurut Anda, apakah kebanyakan alumni sekarang bergerak sendiri-sendiri? Apa yang menghambat alumni untuk lebih kompak?',
     'Program apa yang paling Anda butuhkan dari Del Folks, sekarang dan nanti?',
@@ -158,7 +158,7 @@
       var ws = kl && kl.match(RE_KATA); if (!ws) return;
       var n = ws.map(dasar);
       for (var i = 0; i < ws.length; i++) {
-        if (isi(n[i])) o[n[i]] = 1;
+        if (isi(n[i])) { o[n[i]] = 1; var bw = BENTUK[n[i]] || (BENTUK[n[i]] = {}); bw[ws[i]] = (bw[ws[i]] || 0) + 1; }
         if (!frasaJuga) continue;
         for (var L = 2; L <= 3 && i + L <= ws.length; L++) {
           var a = n[i], b = n[i + L - 1];
@@ -182,7 +182,7 @@
     for (var t in df) { b = bagian(t); if (b.length && (b[0] === f || b[1] === f) && (GEMA[b[0]] || GEMA[b[1]]) && df[f] <= df[t] + 1) return true; }
     return false;
   }
-  // bentuk yang ditampilkan: untuk frasa, tulisan yang paling sering dipakai responden
+  // bentuk yang ditampilkan: tulisan yang paling sering dipakai responden
   function tampil(k) {
     var b = BENTUK[k]; if (!b) return k;
     return Object.keys(b).sort(function (x, y) { return b[y] - b[x] || x.length - y.length || (x < y ? -1 : 1); })[0];
@@ -212,7 +212,8 @@
   function bangunJaringan() {
     BENTUK = {}; LEMAH = {}; GEMA = {};
     Object.keys(P.RQ_FULL || {}).forEach(function (q) { ambilFitur(P.RQ_FULL[q], GEMA, true); }); TANYA_ISIAN.forEach(function (q) { ambilFitur(q, GEMA, true); });
-    BENTUK = {}; // tulisan frasa diambil dari responden, bukan dari pertanyaan
+    GEMA_RQ = {}; RQS.forEach(function (q, i) { var o = GEMA_RQ[q] = {}; ambilFitur((P.RQ_FULL || {})[q], o, true); ambilFitur(TANYA_ISIAN[i], o, true); });
+    BENTUK = {}; // tulisan kata dan frasa diambil dari responden, bukan dari pertanyaan
     var n = SUARA.length, k;
     // kata kunci dari kutipan, tema dan "yang harus diubah"; frasa hanya dari kata-kata responden sendiri
     var docs = SUARA.map(function (v) { var o = {}; v.t.forEach(function (x) { ambilFitur(x.kutipan, o, true); ambilFitur(x.tema, o, false); }); ambilFitur(v.d.harus_diubah, o, true); return o; });
@@ -350,7 +351,7 @@
         }
         if (pos) g.awan.push({ k: x.k, n: x.n, fs: fs, x: pos.x, y: pos.y, lines: lines, f: 1 });
       });
-      g.kata.slice(0, kecil ? 4 : 8).forEach(function (x) { var pos = taruh([x.k], fK, 500); if (pos) g.awan.push({ k: x.k, n: x.n, fs: fK, x: pos.x, y: pos.y, lines: [x.k], f: 0 }); });
+      g.kata.slice(0, kecil ? 4 : 8).forEach(function (x) { var teks = tampil(x.k), pos = taruh([teks], fK, 500); if (pos) g.awan.push({ k: x.k, n: x.n, fs: fK, x: pos.x, y: pos.y, lines: [teks], f: 0 }); });
     });
     return H;
   }
@@ -450,7 +451,7 @@
     if (!p) { // ringkasan per nada = isi peta dalam bentuk tabel
       h += '<h3 class="jr-h">Ringkasan per nada</h3><div class="scroll-x"><table class="jr-t"><thead><tr><th scope="col">Nada</th><th scope="col">Lembar</th><th scope="col">Frasa dan kata paling khas</th><th scope="col">Paling terkait dengan</th></tr></thead><tbody>' +
         net.groups.map(function (g) {
-          var b = pitaKelompok(g, net)[0], isi = g.frasa.slice(0, 4).map(function (x) { return '<b>' + esc(tampil(x.k)) + '</b>'; }).concat(g.kata.slice(0, 3).map(function (x) { return esc(x.k); }));
+          var b = pitaKelompok(g, net)[0], isi = g.frasa.slice(0, 4).map(function (x) { return '<b>' + esc(tampil(x.k)) + '</b>'; }).concat(g.kata.slice(0, 3).map(function (x) { return esc(tampil(x.k)); }));
           return '<tr><th scope="row"><span class="jr-nada">' + titik(g) + esc(g.nama) + '</span></th><td class="jr-num">' + fmt(g.n) + ' <span class="jr-pct">' + Math.round(100 * g.n / net.n) + '%</span></td>' +
             '<td>' + (isi.length ? isi.join(' · ') : '<span class="nil">belum cukup lembar untuk dirangkum</span>') + '</td>' +
             '<td>' + (b ? esc(lawan(b, g, net).nama) + ' <span class="jr-pct">' + fmt(b.n) + ' kaitan' + (b.lewat.length ? ', lewat ' + esc(ringkasLewat(b.lewat, 3).join(', ')) : '') + '</span>' : '<span class="nil">belum ada kaitan</span>') + '</td></tr>';
@@ -597,7 +598,8 @@
     Object.keys(df).filter(function (f) { return frasa(f) && df[f] >= (LEMAH[f] ? 3 : min) && !gema(f, df); }).sort(urut).forEach(function (f) {
       if (fr.length < 4 && !fr.some(function (p) { return p.indexOf(f) > -1 || f.indexOf(p) > -1; })) fr.push(f); });
     fr.forEach(function (f) { f.split(' ').forEach(function (w) { dipakai[w] = 1; }); });
-    return fr.concat(Object.keys(df).filter(function (f) { return !frasa(f) && !dipakai[f] && df[f] >= min; }).sort(urut).slice(0, 4)).map(function (f) { return { k: f, n: df[f] }; });
+    var tanya = GEMA_RQ[k] || {}; // kata yang sudah ada di kalimat pertanyaannya sendiri tidak dihitung
+    return fr.concat(Object.keys(df).filter(function (f) { return !frasa(f) && !dipakai[f] && !tanya[f] && df[f] >= min; }).sort(urut).slice(0, 4)).map(function (f) { return { k: f, n: df[f] }; });
   }
   function renderRQ() {
     var h = '<section class="panel sv enter" aria-label="Suara per pertanyaan"><header><h2>Suara per pertanyaan</h2><span class="hint">' + fmt(P.temuan.length) + ' temuan dari ' + fmt(SUARA.length) + ' lembar</span></header>' +
