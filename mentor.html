@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>/* alamat bersih: /mentor.html → /mentor */(function(){var p=location.pathname,c=p.replace(/(\.html)+$/,"").replace(/\/index$/,"/");if(c!==p)history.replaceState(null,"",c+location.search+location.hash)})()</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Me2Mentor — Del Folks</title>
+<meta name="description" content="Kopi 30 Menit dengan alumni SMA Unggul Del yang sudah melewati jalan yang sama. Daftar jadi mentor Me2Mentor.">
+<meta property="og:title" content="Me2Mentor — Del Folks"><meta property="og:description" content="Kopi 30 Menit dengan alumni SMA Unggul Del yang sudah melewati jalan yang sama. Daftar jadi mentor."><meta property="og:type" content="website"><meta property="og:image" content="https://delfolks.org/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#007cc2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=20261207">
+<link rel="stylesheet" href="/assets/mentor.css?v=20261221">
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="/" aria-label="Del Folks, beranda"><img src="/assets/mark.svg" alt=""><span>Del Folks</span></a>
+  <nav class="nav" aria-label="Utama">
+    <a href="/">Beranda</a>
+    <a href="/studi">Studi</a>
+    <a href="/isi">Isi Suara</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/meja">Meja Rapat</a>
+    <a href="/mentor" aria-current="page">Me2Mentor</a>
+    <a href="/#adart">AD/ART</a>
+  </nav>
+</div></header>
+
+<main class="prose isi mm">
+  <section class="mm-hero" aria-labelledby="mm-judul">
+    <p class="mm-tahap"><span class="mm-titik" aria-hidden="true"></span>Tahap 1 · Pendaftaran mentor</p>
+    <h1 id="mm-judul">Me2Mentor</h1>
+    <p class="lead">Kopi 30 Menit dengan alumni Del yang sudah melewati jalan yang sama. Satu sesi Google Meet untuk satu keputusan: kuliah, beasiswa, pekerjaan pertama, pindah karier, atau merantau.</p>
+    <ol class="mm-langkah">
+      <li><b>Mentor mendaftar</b><span>Isi profil dan jadwal kosong. Perwakilan angkatan memverifikasi paling lambat 3 hari.</span></li>
+      <li><b>Mentee mencari</b><span>Pilih mentor dan slotnya, atau pasang kebutuhan di Papan Kebutuhan tanpa nama.</span></li>
+      <li><b>Keduanya setuju</b><span>Undangan Google Meet masuk ke Google Calendar dan Gmail kalian berdua.</span></li>
+    </ol>
+    <p class="mm-jadwal">Pendaftaran mentor dibuka <b class="k-dibuka">4 Januari 2027</b>. Pendaftaran mentee dan pencocokan dibuka <b class="k-pencocokan">1 Februari 2027</b>.</p>
+  </section>
+
+  <div id="mm-contoh" class="alert info" role="status" hidden>
+    <span>Mode contoh. Data hanya tersimpan di peramban ini dan tidak dikirim ke mana pun. <a href="/mentor">Keluar dari mode contoh</a></span>
+  </div>
+  <div id="mm-galat" class="alert" role="alert" hidden></div>
+  <div id="mm-info" class="alert info" role="status" hidden></div>
+
+  <!-- Belum masuk -->
+  <section id="v-masuk" class="blok mm-masuk" aria-labelledby="mm-masuk-h" hidden>
+    <h2 id="mm-masuk-h">Daftar jadi mentor</h2>
+    <p>Masuk dengan akun Google Anda. Me2Mentor hanya membaca nama, alamat email, dan foto profil. Kalender dan email Anda tidak disentuh.</p>
+    <div id="mm-tombol-google" class="mm-tombol-google"></div>
+    <p><button class="btn" type="button" id="mm-masuk-contoh" hidden>Masuk sebagai contoh</button></p>
+    <p class="muted" id="mm-belum" hidden>Pendaftaran mentor dibuka <span class="k-dibuka">4 Januari 2027</span>. Sambil menunggu, <a href="/mentor?demo">lihat contoh tampilannya</a>.</p>
+    <p class="muted" id="mm-tutup" hidden>Pendaftaran mentor baru sedang ditutup. Mentor yang sudah terdaftar tetap bisa masuk dan memperbarui profil.</p>
+  </section>
+
+  <p id="v-memuat" class="mm-memuat" role="status" hidden>Memuat…</p>
+
+  <!-- Bar akun -->
+  <div id="mm-akun" class="mm-akun" hidden>
+    <span class="mm-avatar kecil" id="mm-akun-foto" aria-hidden="true"></span>
+    <span class="mm-akun-teks"><b id="mm-akun-nama"></b><span id="mm-akun-email"></span></span>
+    <button type="button" class="btn ghost kecil" id="mm-keluar">Keluar</button>
+  </div>
+
+  <!-- Status dan pratinjau -->
+  <section id="v-status" hidden>
+    <div class="mm-status" id="mm-status" tabindex="-1">
+      <h2 id="mm-status-h"></h2>
+      <p id="mm-status-p"></p>
+    </div>
+    <h2 class="mm-sub">Profil Anda seperti yang akan dilihat mentee</h2>
+    <article id="mm-pratinjau" class="mm-kartu" aria-label="Pratinjau profil mentor"></article>
+    <p class="aksi">
+      <button type="button" class="btn" id="mm-ubah">Ubah profil dan jadwal</button>
+      <button type="button" class="btn ghost" id="mm-hapus">Hapus akun</button>
+    </p>
+    <div id="mm-hapus-konfirmasi" class="mm-konfirmasi" role="group" aria-labelledby="mm-hapus-h" hidden>
+      <p id="mm-hapus-h"><b>Hapus akun Me2Mentor?</b> Profil, jadwal, dan status verifikasi Anda dihapus permanen dan tidak bisa dikembalikan.</p>
+      <p class="aksi">
+        <button type="button" class="btn bahaya" id="mm-hapus-ya">Ya, hapus permanen</button>
+        <button type="button" class="btn ghost" id="mm-hapus-batal">Batal</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- Formulir pendaftaran -->
+  <form id="v-form" novalidate hidden>
+    <h2 id="mm-form-h" class="mm-form-h">Profil mentor</h2>
+    <p class="bantu">Isi seperti Anda memperkenalkan diri ke adik kelas. Semua kolom wajib kecuali yang ditandai opsional.</p>
+
+    <fieldset class="blok">
+      <legend><span class="no">1</span>Tentang Anda</legend>
+      <div class="kolom" id="k-nama">
+        <label for="nama">Nama lengkap</label>
+        <input id="nama" name="nama" type="text" autocomplete="name" maxlength="80" aria-describedby="e-nama">
+        <p class="galat" id="e-nama" hidden></p>
+      </div>
+      <div class="kolom" id="k-tahunLulus">
+        <label for="tahunLulus">Tahun lulus dari SMA Unggul Del</label>
+        <select id="tahunLulus" name="tahunLulus" aria-describedby="e-tahunLulus"><option value="">Pilih tahun</option></select>
+        <p class="galat" id="e-tahunLulus" hidden></p>
+      </div>
+      <div class="dua">
+        <div class="kolom" id="k-kota">
+          <label for="kota">Kota tempat tinggal sekarang</label>
+          <input id="kota" name="kota" type="text" autocomplete="address-level2" maxlength="60" aria-describedby="e-kota">
+          <p class="galat" id="e-kota" hidden></p>
+        </div>
+        <div class="kolom" id="k-negara">
+          <label for="negara">Negara</label>
+          <input id="negara" name="negara" type="text" autocomplete="country-name" maxlength="60" list="daftar-negara" aria-describedby="e-negara">
+          <datalist id="daftar-negara"></datalist>
+          <p class="galat" id="e-negara" hidden></p>
+        </div>
+      </div>
+      <div class="kolom" id="k-zonaWaktu">
+        <label for="zonaWaktu">Zona waktu</label>
+        <p class="bantu" id="b-zonaWaktu">Jadwal ketersediaan di bawah memakai zona ini. Mentee akan melihatnya dalam zona waktu mereka sendiri.</p>
+        <select id="zonaWaktu" name="zonaWaktu" aria-describedby="b-zonaWaktu e-zonaWaktu"></select>
+        <p class="galat" id="e-zonaWaktu" hidden></p>
+      </div>
+    </fieldset>
+
+    <fieldset class="blok">
+      <legend><span class="no">2</span>Pekerjaan dan jalur</legend>
+      <div class="dua">
+        <div class="kolom" id="k-pekerjaan">
+          <label for="pekerjaan">Pekerjaan atau peran sekarang</label>
+          <input id="pekerjaan" name="pekerjaan" type="text" autocomplete="organization-title" maxlength="80" placeholder="Contoh: Dokter umum, Mahasiswa S2" aria-describedby="e-pekerjaan">
+          <p class="galat" id="e-pekerjaan" hidden></p>
+        </div>
+        <div class="kolom" id="k-institusi">
+          <label for="institusi">Institusi <span class="opsional">opsional</span></label>
+          <input id="institusi" name="institusi" type="text" autocomplete="organization" maxlength="80" placeholder="Kantor, kampus, atau usaha">
+        </div>
+      </div>
+      <div class="kolom" id="k-jalur">
+        <label for="jalur">Jalur yang pernah Anda lalui</label>
+        <p class="bantu" id="b-jalur">Kampus, beasiswa, pindah karier, atau pengalaman merantau yang membentuk Anda. Satu-dua kalimat.</p>
+        <textarea id="jalur" name="jalur" rows="2" maxlength="300" aria-describedby="b-jalur e-jalur"></textarea>
+        <p class="galat" id="e-jalur" hidden></p>
+      </div>
+    </fieldset>
+
+    <fieldset class="blok">
+      <legend><span class="no">3</span>Yang bisa Anda bantu</legend>
+      <fieldset class="kolom" id="k-bidang" aria-describedby="b-bidang e-bidang">
+        <legend>Bidang</legend>
+        <p class="bantu" id="b-bidang">Pilih 1 sampai 3 bidang. <span id="mm-bidang-hitung" aria-live="polite"></span></p>
+        <div class="opsi" id="mm-bidang"></div>
+        <p class="galat" id="e-bidang" hidden></p>
+      </fieldset>
+      <div class="kolom" id="k-bisaBantu">
+        <label for="bisaBantu">Saya bisa bantu soal…</label>
+        <p class="bantu" id="b-bisaBantu">Satu kalimat yang paling konkret. Contoh: "memilih jurusan teknik dan menyiapkan berkas LPDP".</p>
+        <input id="bisaBantu" name="bisaBantu" type="text" maxlength="200" aria-describedby="b-bisaBantu e-bisaBantu">
+        <p class="galat" id="e-bisaBantu" hidden></p>
+      </div>
+    </fieldset>
+
+    <fieldset class="blok">
+      <legend><span class="no">4</span>Jadwal dan kuota</legend>
+      <fieldset class="kolom" id="k-kuota" aria-describedby="b-kuota e-kuota">
+        <legend>Kuota sesi per bulan</legend>
+        <p class="bantu" id="b-kuota">Batas Anda sendiri. Setelah kuota bulan itu terpakai, profil Anda tidak menerima permintaan baru sampai bulan berikutnya.</p>
+        <div class="opsi" id="mm-kuota"></div>
+        <p class="galat" id="e-kuota" hidden></p>
+      </fieldset>
+      <fieldset class="kolom" id="k-ketersediaan" aria-describedby="b-ketersediaan e-ketersediaan">
+        <legend>Waktu yang biasanya kosong setiap pekan</legend>
+        <p class="bantu" id="b-ketersediaan">Dalam zona <b id="mm-zona-label">WIB</b>. Mentee memilih slot 30 menit dari waktu ini, dan Anda tetap menyetujui setiap permintaan.</p>
+        <ul class="mm-slot-daftar" id="mm-slot"></ul>
+        <button type="button" class="btn ghost kecil" id="mm-slot-tambah">Tambah waktu</button>
+        <p class="galat" id="e-ketersediaan" hidden></p>
+      </fieldset>
+    </fieldset>
+
+    <fieldset class="blok">
+      <legend><span class="no">5</span>Tampilan dan persetujuan</legend>
+      <div class="kolom">
+        <label class="centang"><input type="checkbox" id="tampilFoto" name="tampilFoto" checked> <span>Tampilkan foto profil akun Google saya di kartu mentor.</span></label>
+      </div>
+      <div class="kolom" id="k-setujuKodeEtik">
+        <label class="centang"><input type="checkbox" id="setujuKodeEtik" name="setujuKodeEtik" aria-describedby="e-setujuKodeEtik"> <span>Saya sudah membaca dan menyetujui <a href="#kode-etik">kode etik Me2Mentor</a>.</span></label>
+        <p class="galat" id="e-setujuKodeEtik" hidden></p>
+      </div>
+      <div class="kolom" id="k-setujuPrivasi">
+        <label class="centang"><input type="checkbox" id="setujuPrivasi" name="setujuPrivasi" aria-describedby="e-setujuPrivasi"> <span>Saya sudah membaca <a href="#privasi">pemberitahuan privasi</a> dan setuju profil saya ditampilkan ke alumni yang sudah terverifikasi.</span></label>
+        <p class="galat" id="e-setujuPrivasi" hidden></p>
+      </div>
+    </fieldset>
+
+    <div class="aksi">
+      <button class="btn" type="submit" id="mm-simpan">Kirim pendaftaran</button>
+      <button class="btn ghost" type="button" id="mm-batal" hidden>Batal</button>
+    </div>
+    <div id="mm-form-galat" class="alert" role="alert" hidden></div>
+  </form>
+
+  <!-- Antrean verifikasi (verifikator dan admin) -->
+  <section id="v-antrean" class="mm-antrean-blok" aria-labelledby="mm-antrean-h" hidden>
+    <h2 id="mm-antrean-h">Antrean verifikasi</h2>
+    <p class="bantu" id="mm-antrean-cakupan"></p>
+    <ul class="mm-antrean" id="mm-antrean"></ul>
+  </section>
+
+  <section class="mm-teks" id="kode-etik" aria-labelledby="kode-etik-h">
+    <h2 id="kode-etik-h">Kode etik Me2Mentor</h2>
+    <p>Berlaku untuk mentor dan mentee. Pelanggaran ditangani dua admin Del Folks secara berjenjang: teguran, pembekuan, lalu dikeluarkan dari Me2Mentor.</p>
+    <ul>
+      <li>Sesi Kopi 30 Menit gratis. Dilarang berjualan, merekrut ke bisnis, atau menawarkan investasi.</li>
+      <li>Tidak ada janji atau titipan pekerjaan.</li>
+      <li>Isi obrolan dirahasiakan oleh kedua pihak.</li>
+      <li>Saling menghormati dan bebas pelecehan dalam bentuk apa pun.</li>
+      <li>Hadir tepat waktu. Pembatalan paling lambat 24 jam sebelum sesi; dua kali tidak hadir tanpa kabar berarti akun dibekukan dari Me2Mentor selama 60 hari.</li>
+      <li>Mentor bukan konselor profesional. Untuk masalah kesehatan jiwa, hukum, atau keuangan yang serius, mentor mengarahkan ke tenaga profesional.</li>
+      <li>Perilaku yang tidak pantas bisa dilaporkan lewat tombol Laporkan setelah sesi, atau ke narahubung Del Folks.</li>
+    </ul>
+  </section>
+
+  <section class="mm-teks" id="privasi" aria-labelledby="privasi-h">
+    <h2 id="privasi-h">Pemberitahuan privasi</h2>
+    <p>Me2Mentor dikelola sementara oleh Task Force Del Folks sampai pengurus resmi terpilih, dengan mengacu pada UU Pelindungan Data Pribadi (UU 27/2022).</p>
+    <table>
+      <tr><th>Hal</th><th>Keterangan</th></tr>
+      <tr><td>Data yang dikumpulkan</td><td>Nama dan email akun Google, foto profil (bila Anda izinkan), tahun lulus, kota, negara, zona waktu, pekerjaan, institusi, jalur, bidang, kalimat bantuan, kuota, dan jadwal ketersediaan.</td></tr>
+      <tr><td>Untuk apa</td><td>Memverifikasi bahwa Anda alumni, mencocokkan mentor dengan mentee, dan menjadwalkan sesi. Tidak untuk iklan dan tidak dijual.</td></tr>
+      <tr><td>Siapa yang bisa melihat</td><td>Profil mentor hanya untuk alumni yang sudah masuk dan terverifikasi. Email Anda hanya dilihat verifikator angkatan Anda dan dua admin. Data lengkap disimpan di spreadsheet milik akun Del Folks yang hanya bisa dibuka dua admin.</td></tr>
+      <tr><td>Sesi</td><td>Sesi tidak direkam, dan isi obrolan tidak dicatat sistem.</td></tr>
+      <tr><td>Data studi</td><td>Data Me2Mentor dipisah dari data studi alumni dan tidak dipakai untuk studi.</td></tr>
+      <tr><td>Hak Anda</td><td>Anda bisa mengubah profil kapan saja dan menghapus akun sendiri dengan tombol Hapus akun.</td></tr>
+      <tr><td>Serah terima</td><td>Setelah Musyawarah Anggota, seluruh data dan akun Del Folks diserahkan ke pengurus terpilih.</td></tr>
+    </table>
+    <p class="muted">Pertanyaan tentang data Anda: <span id="mm-kontak">narahubung Del Folks</span>.</p>
+  </section>
+</main>
+
+<footer><div class="in">
+  <span>Del Folks · Alumni SMA Unggul Del</span>
+  <a href="/studi">Tentang studi</a>
+  <a href="#kode-etik">Kode etik Me2Mentor</a>
+  <a href="#privasi">Privasi</a>
+</div></footer>
+
+<script src="/assets/config.js?v=20261221"></script>
+<script src="/assets/mentor.js?v=20261221"></script>
+</body>
+</html>

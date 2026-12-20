@@ -16,6 +16,16 @@ Situs Del Folks (alumni SMA Unggul Del): beranda, tentang studi, dan dashboard p
   - Datanya salinan, bukan data langsung: `assets/data/sebab-tautan.json` (satu baris per tautan: `id` temuan, `lembar`, sebab `s`, akibat `a`, dasar `d`) dan `assets/data/sebab-temuan.json` (kutipan publik tiap temuan). Sumbernya tab "Kode Sebab-Akibat" di Sheet 09. Setelah panitia meninjau kode, ganti kedua berkas itu, ubah tanggal "Data per" di `meja.html`, dan naikkan `?v=` pada berkas data di `assets/sebab.js`.
   - Daftar faktor (nama, nama pendek, jenis, kelompok, arti) ada di awal `assets/sebab.js` dan harus sama dengan tab "Faktor Sebab-Akibat".
 
+## Me2Mentor (`/mentor`)
+
+Pertemuan mentor–mentee alumni ("Kopi 30 Menit") lewat Google Meet. Tahap 1 (dibuka 4 Januari 2027) hanya pendaftaran mentor: masuk dengan Google, isi profil dan jadwal ketersediaan, lalu diverifikasi perwakilan angkatan. Pencocokan, Papan Kebutuhan, dan undangan Meet menyusul di Tahap 2 (pilot 1 Februari 2027).
+
+- Halaman: `mentor.html`, `assets/mentor.js`, `assets/mentor.css` (kelas berawalan `mm-`; formulir memakai gaya `.isi`).
+- Backend: proyek Apps Script **terpisah** milik akun Del Folks, `apps-script/me2mentor/`. Langkah pemasangannya ada di `apps-script/me2mentor/README.md`.
+- Sambungan: `me2mentor.endpoint` dan `me2mentor.googleClientId` di `assets/config.js`. Selama keduanya kosong, halaman hanya menampilkan tanggal buka.
+- `/mentor?demo` menampilkan contoh tampilan dengan backend tiruan di peramban; tidak ada data yang dikirim.
+- Uji backend tanpa Google: `node tools/me2mentor-uji.js`.
+
 ## Isian mandiri (`/isi`)
 
 Alumni bisa menulis sendiri jawaban enam pertanyaan studi. Alurnya:
