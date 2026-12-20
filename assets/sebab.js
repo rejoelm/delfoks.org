@@ -453,7 +453,7 @@
   function muat() {
     var kosong = $('sa-peta-kosong');
     kosong.hidden = false; kosong.textContent = 'Memuat data…';
-    Promise.all([ambil('/assets/data/sebab-tautan.json?v=20261220'), ambil('/assets/data/sebab-temuan.json?v=20261220')]).then(function (hasil) {
+    Promise.all([ambil('/assets/data/sebab-tautan.json?v=20261221'), ambil('/assets/data/sebab-temuan.json?v=20261221')]).then(function (hasil) {
       TAUTAN = hasil[0]; TEMUAN = {};
       hasil[1].forEach(function (t) { TEMUAN[t.id] = t; });
       var lembar = {}; TAUTAN.forEach(function (t) { lembar[t.lembar] = 1; });
