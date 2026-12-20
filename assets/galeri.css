@@ -36,7 +36,8 @@
 .g-foto img{display:block;width:100%;height:auto}
 .g-utama{grid-column:1/-1}
 .g-grid[data-n="2"] .g-utama{grid-column:auto}
-.g-grid[data-n="1"]{grid-template-columns:minmax(0,26rem)}
+.g-grid[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+.g-grid[data-n="1"] .g-potret{max-width:26rem}
 .g-foto:focus-visible{outline:3px solid var(--toba-2);outline-offset:3px}
 @media (hover:hover){
   .g-foto img{transition:transform .35s var(--ease)}
