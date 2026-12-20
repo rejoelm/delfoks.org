@@ -137,6 +137,7 @@
   var BENTUK = {}, LEMAH = {}; // bentuk asli tiap frasa; frasa tiga kata yang tengahnya kata fungsi
   // Frasa yang hanya mengulang kalimat pertanyaan ("pembagian regional", "bergerak sendiri-sendiri") tidak
   // dihitung sebagai frasa responden. Sumbernya: teks RQ di dashboard dan pertanyaan di halaman Isi Suara.
+  var catat = false; // tulisan (BENTUK) hanya dicatat saat jaringan dibangun, supaya sama di semua panel
   var GEMA = {}, GEMA_RQ = {}, TANYA_ISIAN = [
     'Apa makna Del Folks bagi Anda, dan apa yang Anda harapkan darinya?',
     'Menurut Anda, apakah kebanyakan alumni sekarang bergerak sendiri-sendiri? Apa yang menghambat alumni untuk lebih kompak?',
@@ -158,7 +159,7 @@
       var ws = kl && kl.match(RE_KATA); if (!ws) return;
       var n = ws.map(dasar);
       for (var i = 0; i < ws.length; i++) {
-        if (isi(n[i])) { o[n[i]] = 1; var bw = BENTUK[n[i]] || (BENTUK[n[i]] = {}); bw[ws[i]] = (bw[ws[i]] || 0) + 1; }
+        if (isi(n[i])) { o[n[i]] = 1; if (catat) { var bw = BENTUK[n[i]] || (BENTUK[n[i]] = {}); bw[ws[i]] = (bw[ws[i]] || 0) + 1; } }
         if (!frasaJuga) continue;
         for (var L = 2; L <= 3 && i + L <= ws.length; L++) {
           var a = n[i], b = n[i + L - 1];
@@ -166,8 +167,9 @@
           var nIsi = 0, nUmum = 0;
           for (var j = i; j < i + L; j++) { if (isi(n[j])) nIsi++; if (UMUM[n[j]]) nUmum++; }
           if (nUmum === L || (!nIsi && !(NEG[a] && b.length >= 4))) continue;
-          var key = n.slice(i, i + L).join(' '), raw = ws.slice(i, i + L).join(' '), bk = BENTUK[key] || (BENTUK[key] = {});
-          o[key] = 1; bk[raw] = (bk[raw] || 0) + 1;
+          var key = n.slice(i, i + L).join(' ');
+          o[key] = 1; if (!catat) continue;
+          var raw = ws.slice(i, i + L).join(' '), bk = BENTUK[key] || (BENTUK[key] = {}); bk[raw] = (bk[raw] || 0) + 1;
           if (L === 3 && FUNG[n[i + 1]]) LEMAH[key] = 1;
         }
       }
@@ -213,10 +215,11 @@
     BENTUK = {}; LEMAH = {}; GEMA = {};
     Object.keys(P.RQ_FULL || {}).forEach(function (q) { ambilFitur(P.RQ_FULL[q], GEMA, true); }); TANYA_ISIAN.forEach(function (q) { ambilFitur(q, GEMA, true); });
     GEMA_RQ = {}; RQS.forEach(function (q, i) { var o = GEMA_RQ[q] = {}; ambilFitur((P.RQ_FULL || {})[q], o, true); ambilFitur(TANYA_ISIAN[i], o, true); });
-    BENTUK = {}; // tulisan kata dan frasa diambil dari responden, bukan dari pertanyaan
+    BENTUK = {}; LEMAH = {}; catat = true; // tulisan kata dan frasa diambil dari responden, bukan dari pertanyaan
     var n = SUARA.length, k;
     // kata kunci dari kutipan, tema dan "yang harus diubah"; frasa hanya dari kata-kata responden sendiri
     var docs = SUARA.map(function (v) { var o = {}; v.t.forEach(function (x) { ambilFitur(x.kutipan, o, true); ambilFitur(x.tema, o, false); }); ambilFitur(v.d.harus_diubah, o, true); return o; });
+    catat = false;
     var df = {}; docs.forEach(function (o) { for (var w in o) df[w] = (df[w] || 0) + 1; });
     var minDf = n >= 30 ? 3 : 2, kunci = {}, F = {};
     for (k in df) {
