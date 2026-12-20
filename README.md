@@ -15,6 +15,7 @@ Situs Del Folks (alumni SMA Unggul Del): beranda, tentang studi, dan dashboard p
   - Peta alir sebab → akibat, rincian kutipan, daftar akar atau perantara, dan tabel semua tautan. Tebal pita = jumlah lembar yang menyebut tautan itu.
   - Datanya salinan, bukan data langsung: `assets/data/sebab-tautan.json` (satu baris per tautan: `id` temuan, `lembar`, sebab `s`, akibat `a`, dasar `d`) dan `assets/data/sebab-temuan.json` (kutipan publik tiap temuan). Sumbernya tab "Kode Sebab-Akibat" di Sheet 09. Setelah panitia meninjau kode, ganti kedua berkas itu, ubah tanggal "Data per" di `meja.html`, dan naikkan `?v=` pada berkas data di `assets/sebab.js`.
   - Daftar faktor (nama, nama pendek, jenis, kelompok, arti) ada di awal `assets/sebab.js` dan harus sama dengan tab "Faktor Sebab-Akibat".
+- Galeri (`/galeri`) berisi foto dan rekap singkat tiap kumpul alumni. Halamannya statis (`galeri.html`, `assets/galeri.css`, `assets/galeri.js`); foto ada di `assets/galeri/` dalam dua ukuran, `<tanggal>-<kota>-NN-640.jpg` dan `-1600.jpg`, tanpa data EXIF/lokasi. Untuk menambah pertemuan: siapkan kedua ukuran foto, lalu salin satu blok `<article class="g-acara">` dan sesuaikan tanggal, rekap, teks alt, dan jumlah foto (`data-n`). Rekap ditulis tanpa nama orang.
 
 ## Me2Mentor (`/mentor`)
 
