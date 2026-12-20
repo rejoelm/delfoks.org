@@ -270,6 +270,9 @@ footer a{color:var(--ink-2);display:inline-block;padding:3px 0}
   .pillars{grid-template-columns:1fr}
   .pillars > div + div{border-left:0;border-top:1px solid var(--line);padding-left:0}
 }
+@media (max-width:680px){
+  .nav{min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);padding-inline-end:20px}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;flex:none}
+}
 @media (max-width:560px){
   .row{grid-template-columns:1fr auto;grid-template-areas:"lbl val" "trk trk";row-gap:4px;margin-bottom:4px}
   .row .lbl{grid-area:lbl;white-space:normal;overflow:visible;text-overflow:clip}
@@ -287,7 +290,7 @@ footer a{color:var(--ink-2);display:inline-block;padding:3px 0}
 @media (max-width:420px){
   .brand span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .topbar .in{gap:12px}
-  .nav{gap:0;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);padding-inline-end:20px}.nav::-webkit-scrollbar{display:none}.nav a{padding:7px 7px;font-size:13.5px;white-space:nowrap;flex:none}
+  .nav{gap:0}.nav a{padding:7px 7px;font-size:13.5px}
 }
 @media (max-width:360px){
   .nav a{padding:7px 5px;font-size:12.5px}.topbar .in{gap:8px}
