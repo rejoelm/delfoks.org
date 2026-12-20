@@ -6,7 +6,7 @@
 /* Alamat lama atau salah ketik (/isi.html, /isi.html.html, /isi/) diarahkan ke alamat bersih */
 (function () {
   var p = location.pathname, c = p.replace(/(\.html)+$/i, '').replace(/\/+$/, '').toLowerCase();
-  var n = c.replace(/^\//, ''), kenal = { '': '/', 'index': '/', 'studi': '/studi', 'isi': '/isi', 'dashboard': '/dashboard', 'meja': '/meja', 'galeri': '/galeri', 'mentor': '/mentor' };
+  var n = c.replace(/^\//, ''), kenal = { '': '/', 'index': '/', 'studi': '/studi', 'isi': '/isi', 'dashboard': '/dashboard', 'meja': '/meja', 'galeri': '/galeri' };
   if (kenal.hasOwnProperty(n) && kenal[n] !== p) location.replace(kenal[n] + location.search + location.hash);
 })();
 </script>
@@ -29,7 +29,6 @@
     <a href="/dashboard">Dashboard</a>
     <a href="/meja">Meja Rapat</a>
     <a href="/galeri">Galeri</a>
-    <a href="/mentor">Me2Mentor</a>
     <a href="/#adart">AD/ART</a>
   </nav>
 </div></header>

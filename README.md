@@ -17,16 +17,6 @@ Situs Del Folks (alumni SMA Unggul Del): beranda, tentang studi, dan dashboard p
   - Daftar faktor (nama, nama pendek, jenis, kelompok, arti) ada di awal `assets/sebab.js` dan harus sama dengan tab "Faktor Sebab-Akibat".
 - Galeri (`/galeri`) berisi foto dan rekap singkat tiap kumpul alumni. Halamannya statis (`galeri.html`, `assets/galeri.css`, `assets/galeri.js`); foto ada di `assets/galeri/` dalam dua ukuran, `<tanggal>-<kota>-NN-640.jpg` dan `-1600.jpg`, tanpa data EXIF/lokasi. Untuk menambah pertemuan: siapkan kedua ukuran foto, lalu salin satu blok `<article class="g-acara">` dan sesuaikan tanggal, rekap, teks alt, dan jumlah foto (`data-n`). Rekap ditulis tanpa nama orang.
 
-## Me2Mentor (`/mentor`)
-
-Pertemuan mentor–mentee alumni ("Kopi 30 Menit") lewat Google Meet. Tahap 1 (dibuka 4 Januari 2027) hanya pendaftaran mentor: masuk dengan Google, isi profil dan jadwal ketersediaan, lalu diverifikasi perwakilan angkatan. Pencocokan, Papan Kebutuhan, dan undangan Meet menyusul di Tahap 2 (pilot 1 Februari 2027).
-
-- Halaman: `mentor.html`, `assets/mentor.js`, `assets/mentor.css` (kelas berawalan `mm-`; formulir memakai gaya `.isi`).
-- Backend: proyek Apps Script **terpisah** milik akun Del Folks, `apps-script/me2mentor/`. Langkah pemasangannya ada di `apps-script/me2mentor/README.md`.
-- Sambungan: `me2mentor.endpoint` dan `me2mentor.googleClientId` di `assets/config.js`. Selama keduanya kosong, halaman hanya menampilkan tanggal buka.
-- `/mentor?demo` menampilkan contoh tampilan dengan backend tiruan di peramban; tidak ada data yang dikirim.
-- Uji backend tanpa Google: `node tools/me2mentor-uji.js`.
-
 ## Isian mandiri (`/isi`)
 
 Alumni bisa menulis sendiri jawaban enam pertanyaan studi. Alurnya:
