@@ -21,7 +21,8 @@
   main.meja-page{max-width:1240px;margin:0 auto;padding:84px max(20px,env(safe-area-inset-right)) 60px max(20px,env(safe-area-inset-left))}
   main.meja-page h1{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.12;letter-spacing:-0.02em;margin:0 0 8px}
   main.meja-page .lead{font-size:16.5px;color:var(--ink-2,#3b4f65);max-width:46em;margin:0 0 18px}
-  main.meja-page .lihat-juga{font-size:14.5px;margin:-8px 0 18px}
+  main.meja-page .meja-judul{font-size:clamp(1.35rem,3vw,1.75rem);font-weight:700;line-height:1.2;margin:48px 0 8px}
+  main.meja-page .sa{margin-top:8px}
   #meja:empty::before{content:"Memuat Meja Rapat… Kalau tulisan ini tidak berganti, peramban Anda mungkin memblokir skrip; coba muat ulang.";color:#637386;font-size:14px}
 </style>
 </head>
@@ -40,10 +41,7 @@
 
 <main class="meja-page">
   <h1>Meja Rapat: dari suara menjadi pasal.</h1>
-  <p class="lead">Setiap kartu adalah satu temuan dari wawancara alumni, tanpa nama. Seret kartu ke pasal AD/ART yang menurutmu paling cocok, atau pilih kartunya lalu tentukan pasalnya. Yang belum pantas jadi pasal, taruh di <b>Harapan</b>. Susunanmu tersimpan di peramban ini saja; tekan <b>Jadikan usulan</b> untuk mendapat teks yang bisa ditempel sebagai komentar di draft AD/ART.</p>
-  <p class="lihat-juga"><a href="#akar-masalah">Lihat juga: akar masalah menurut alumni</a>, peta sebab-akibat di bawah meja.</p>
-  <div id="meja"></div>
-
+  <p class="lead">Mulai dari akar masalah yang paling sering disebut alumni, lalu susun <a href="#kartu-suara">kartu suara</a> menjadi pasal AD/ART atau harapan.</p>
 <section class="sa" id="akar-masalah" aria-labelledby="sa-judul">
 <header class="sa-kepala">
   <h2 id="sa-judul">Akar masalah menurut alumni</h2>
@@ -124,6 +122,10 @@
 </section>
 <div id="sa-tip" role="presentation"></div>
 </section>
+
+  <h2 class="meja-judul" id="kartu-suara">Kartu suara</h2>
+  <p class="lead">Setiap kartu adalah satu temuan dari wawancara alumni, tanpa nama. Seret kartu ke pasal AD/ART yang menurutmu paling cocok, atau pilih kartunya lalu tentukan pasalnya. Yang belum pantas jadi pasal, taruh di <b>Harapan</b>. Susunanmu tersimpan di peramban ini saja; tekan <b>Jadikan usulan</b> untuk mendapat teks yang bisa ditempel sebagai komentar di draft AD/ART.</p>
+  <div id="meja"></div>
 </main>
 
 <footer><div class="in">
