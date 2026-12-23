@@ -90,6 +90,9 @@ function salinStatis_(sumber, nama, folder) {
   sumber.getSheets().forEach(function (sh) {
     var c = sh.copyTo(baru);
     c.setName(sh.getName());
+    // Aturan validasi yang merujuk tab lain (mis. dropdown Sebab/Akibat ke tab Faktor Sebab-Akibat)
+    // rusak di spreadsheet baru dan menolak nilai yang ditempel. Salinan statis tidak memerlukannya.
+    c.getRange(1, 1, c.getMaxRows(), c.getMaxColumns()).clearDataValidations();
     var r = sh.getLastRow(), k = sh.getLastColumn();
     if (r > 0 && k > 0) c.getRange(1, 1, r, k).setValues(sh.getRange(1, 1, r, k).getValues());
   });
